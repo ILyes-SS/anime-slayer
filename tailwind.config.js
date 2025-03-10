@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        text: "#ffffff", // Light text color for contrast
+        text: "#adafb1", // Light text color for contrast
         background: "#182128", // Dark background color
         primary: "#152f3e", // Deep blue-gray primary color
         secondary: "#252d38", // Darker grayish secondary color

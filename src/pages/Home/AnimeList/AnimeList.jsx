@@ -15,9 +15,14 @@ const AnimeList = ({ searchParams, animes, display, searchText }) => {
 
   if (error) return <h1 className="h-8">ERROR</h1>;
   return (
-    <div className="grid px-6 bg-[#182128] grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+    <div
+      className={
+        "grid px-6 bg-[#182128] grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 " +
+        (display == "rows" ? "!flex flex-col items-start" : "")
+      }
+    >
       {data?.map((anime) => {
-        return <AnimeCard anime={anime} />;
+        return <AnimeCard display={display} anime={anime} />;
       })}
     </div>
   );

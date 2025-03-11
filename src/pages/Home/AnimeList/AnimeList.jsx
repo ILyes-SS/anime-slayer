@@ -5,8 +5,18 @@ import AnimeCard from "./AnimeCard";
 
 const AnimeList = ({ searchParams, animes, display, searchText }) => {
   const { data, error } = useQuery({
-    queryKey: ["animes"],
-    queryFn: supabaseGetAnimes,
+    queryKey: [
+      "animes",
+      {
+        order: searchParams.get("order"),
+      },
+      { asc: searchParams.get("asc") === "true" },
+    ],
+    queryFn: () =>
+      supabaseGetAnimes(
+        searchParams.get("order"),
+        searchParams.get("asc") === "true"
+      ),
   });
 
   //   const filteredAnimes = data?.filter((anime) =>

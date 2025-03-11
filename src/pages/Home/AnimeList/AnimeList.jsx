@@ -19,9 +19,11 @@ const AnimeList = ({ searchParams, animes, display, searchText }) => {
       ),
   });
 
-  //   const filteredAnimes = data?.filter((anime) =>
-  //     anime.english_name.includes(searchText)
-  //   );
+  const filteredAnimes = data?.filter(
+    (anime) =>
+      anime.english_name.toLowerCase().includes(searchText.toLowerCase()) ||
+      anime.anime_name.toLowerCase().includes(searchText.toLowerCase())
+  );
 
   if (error) return <h1 className="h-8">ERROR</h1>;
   return (
@@ -31,7 +33,7 @@ const AnimeList = ({ searchParams, animes, display, searchText }) => {
         (display == "rows" ? "!flex flex-col items-start" : "")
       }
     >
-      {data?.map((anime) => {
+      {filteredAnimes?.map((anime) => {
         return <AnimeCard display={display} anime={anime} />;
       })}
     </div>

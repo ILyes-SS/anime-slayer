@@ -48,14 +48,14 @@ const SignUp = () => {
         <TextInput
           label={"password"}
           type={"password"}
-          placeholder={"ncçé_'*ù!zo"}
+          placeholder={"123456"}
           value={password}
           onChange={setPassword}
         />
         <TextInput
           label={"confirm password"}
           type={"password"}
-          placeholder={"ncçé_'*ù!zo"}
+          placeholder={"123456"}
           value={confirm}
           onChange={setConfirm}
         />

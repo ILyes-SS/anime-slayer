@@ -3,7 +3,7 @@ import React from "react";
 import { supabaseGetAnimes } from "../../../utils/supabaseGetAnimes";
 import AnimeCard from "./AnimeCard";
 
-const AnimeList = ({ searchParams, animes, display, searchText }) => {
+const AnimeList = ({ searchParams, display, searchText, trending }) => {
   const { data, error } = useQuery({
     queryKey: [
       "animes",
@@ -11,11 +11,13 @@ const AnimeList = ({ searchParams, animes, display, searchText }) => {
         order: searchParams.get("order"),
       },
       { asc: searchParams.get("asc") === "true" },
+      trending.name,
     ],
     queryFn: () =>
       supabaseGetAnimes(
         searchParams.get("order"),
-        searchParams.get("asc") === "true"
+        searchParams.get("asc") === "true",
+        trending
       ),
   });
 

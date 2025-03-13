@@ -1,6 +1,7 @@
 import React from "react";
 import Orderer from "./Orderer";
 import { LayoutGrid, List } from "lucide-react";
+import Trending from "./Trending";
 
 const Result = ({
   searchParams,
@@ -9,13 +10,15 @@ const Result = ({
   setDisplay,
   searchText,
   setSearchText,
+  setTrending,
+  trending,
 }) => {
   return (
     <>
       {" "}
       <div>Result</div>
       <section>
-        {/* <p>{searchParams.get("trending")}</p> */}
+        {<p>{trending.name}</p>}
 
         <div className="flex items-center border w-80 focus-within:border-indigo-500 transition duration-300 pr-3 gap-2 bg-white border-gray-500/30 h-[46px] rounded-[5px] overflow-hidden">
           <input
@@ -53,6 +56,8 @@ const Result = ({
             <LayoutGrid size={20} />
           </button>
         )}
+
+        <Trending currentTrending={trending} setTrending={setTrending} />
       </section>
     </>
   );

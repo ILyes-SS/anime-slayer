@@ -8,11 +8,14 @@ const Animes = () => {
   const { selectedAnimes } = useParams();
   const [display, setDisplay] = useState("cols");
   const [searchText, setSearchText] = useState("");
+  const [trending, setTrending] = useState({
+    name: "Default",
+    col: "anime_id",
+    asc: true,
+  });
 
   return (
     <>
-      {" "}
-      <div>Animes</div>
       <Result
         searchParams={searchParams}
         setSearchParams={setSearchParams}
@@ -20,12 +23,15 @@ const Animes = () => {
         setDisplay={setDisplay}
         searchText={searchText}
         setSearchText={setSearchText}
+        trending={trending}
+        setTrending={setTrending}
       />
       <AnimeList
         searchParams={searchParams}
         animes={selectedAnimes}
         display={display}
         searchText={searchText}
+        trending={trending}
       />
     </>
   );

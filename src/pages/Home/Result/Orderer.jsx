@@ -1,10 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { order } from "../../../data/constants";
 import { ArrowDownUp } from "lucide-react";
 
 const Orderer = ({ setSearchParams, searchParams }) => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
+    const currentOrder = order.find(
+      (o) =>
+        o.col === searchParams.get("order") &&
+        o.asc === (searchParams.get("asc") === "true")
+    );
+    setSelectedOrder(currentOrder);
+  }, [searchParams]);
 
   return (
     <>
@@ -35,7 +44,11 @@ const Orderer = ({ setSearchParams, searchParams }) => {
                     type="radio"
                     name="order"
                     value={order.col}
-                    selected={order == selectedOrder}
+                    checked={
+                      selectedOrder &&
+                      order.col === selectedOrder.col &&
+                      order.asc === selectedOrder.asc
+                    }
                     onChange={() => setSelectedOrder(order)}
                     required
                   />
@@ -43,6 +56,16 @@ const Orderer = ({ setSearchParams, searchParams }) => {
               </div>
             );
           })}
+          <button
+            className=" text-blue-600"
+            onClick={() => {
+              setSearchParams({});
+              setShowModal(false);
+              return;
+            }}
+          >
+            Cancel
+          </button>
           <button type="submit" className=" text-blue-600">
             OK
           </button>

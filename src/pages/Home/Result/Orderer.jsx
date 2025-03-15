@@ -25,10 +25,11 @@ const Orderer = ({ setSearchParams, searchParams }) => {
           className="absolute p-4 bg-white top-[50%] left-[50%]"
           onSubmit={(e) => {
             e.preventDefault();
-            setSearchParams({
-              ...searchParams,
-              order: selectedOrder.col,
-              asc: selectedOrder.asc.toString(),
+            setSearchParams((prevParams) => {
+              const newParams = new URLSearchParams(prevParams);
+              newParams.set("order", selectedOrder.col);
+              newParams.set("asc", selectedOrder.asc.toString());
+              return newParams;
             });
             setShowModal(false);
             return;
@@ -59,7 +60,12 @@ const Orderer = ({ setSearchParams, searchParams }) => {
           <button
             className=" text-blue-600"
             onClick={() => {
-              setSearchParams({});
+              setSearchParams((prevParams) => {
+                const newParams = new URLSearchParams(prevParams);
+                newParams.delete("asc");
+                newParams.delete("order");
+                return newParams;
+              });
               setShowModal(false);
               return;
             }}

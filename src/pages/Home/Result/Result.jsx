@@ -2,6 +2,7 @@ import React from "react";
 import Orderer from "./Orderer";
 import { LayoutGrid, List } from "lucide-react";
 import Trending from "./Trending";
+import Filterer from "./Filterer";
 
 const Result = ({
   searchParams,
@@ -20,6 +21,10 @@ const Result = ({
       <section>
         {<p>{trending.name}</p>}
 
+        <Filterer
+          setSearchParams={setSearchParams}
+          searchParams={searchParams}
+        />
         <div className="flex items-center border w-80 focus-within:border-indigo-500 transition duration-300 pr-3 gap-2 bg-white border-gray-500/30 h-[46px] rounded-[5px] overflow-hidden">
           <input
             type="text"

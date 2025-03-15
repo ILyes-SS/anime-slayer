@@ -2,24 +2,42 @@ import { useQuery } from "@tanstack/react-query";
 import React from "react";
 import { supabaseGetAnimes } from "../../../utils/supabaseGetAnimes";
 import AnimeCard from "./AnimeCard";
+import { useUserStore } from "../../../context/userStore";
+import { getUser } from "../../../utils/supabaseGetUser";
 
-const AnimeList = ({ searchParams, display, searchText, trending }) => {
+const cleanFilterValues = (value) => {
+  return value ? value.split(",") : [];
+};
+
+const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
+  // const { user } = useUserStore();
+
   const { data, error } = useQuery({
     queryKey: [
       "animes",
+      animes,
       {
         order: searchParams.get("order"),
+        asc: searchParams.get("asc"),
+        trending: trending.name,
+        status: searchParams.get("Status"),
+        type: searchParams.get("Type"),
+        studio: searchParams.get("Studio"),
       },
-      { asc: searchParams.get("asc") === "true" },
-      trending.name,
     ],
     queryFn: () =>
       supabaseGetAnimes(
         searchParams.get("order"),
         searchParams.get("asc") === "true",
-        trending
+        trending,
+        animes,
+        cleanFilterValues(searchParams.get("Status")),
+        cleanFilterValues(searchParams.get("Type")),
+        cleanFilterValues(searchParams.get("Studio"))
       ),
   });
+
+  console.log(data);
 
   const filteredAnimes = data?.filter(
     (anime) =>
@@ -32,11 +50,11 @@ const AnimeList = ({ searchParams, display, searchText, trending }) => {
     <div
       className={
         "grid px-6 bg-[#182128] grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 " +
-        (display == "rows" ? "!flex flex-col items-start" : "")
+        (display === "rows" ? "!flex flex-col items-start" : "")
       }
     >
       {filteredAnimes?.map((anime) => {
-        return <AnimeCard display={display} anime={anime} />;
+        return <AnimeCard key={anime.id} display={display} anime={anime} />;
       })}
     </div>
   );

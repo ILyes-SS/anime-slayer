@@ -3,12 +3,14 @@ import TextInput from "../../components/form/TextInput";
 import Button from "../../components/ui/Button";
 import { Link, useNavigate } from "react-router-dom";
 import supabase from "../../config/SupabaseClient";
+import { useUserStore } from "../../context/userStore";
 
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [formError, setFormError] = useState(null);
+  const { setUserId, userId } = useUserStore();
 
   async function submitHandler(e) {
     e.preventDefault();
@@ -22,6 +24,8 @@ const Login = () => {
       setFormError(error.message);
       return;
     }
+    setUserId(data.user.id);
+
     navigate("/animes/all", { replace: true });
   }
   return (

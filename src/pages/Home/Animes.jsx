@@ -9,7 +9,7 @@ const Animes = () => {
   const [display, setDisplay] = useState("cols");
   const [searchText, setSearchText] = useState("");
   const [trending, setTrending] = useState({
-    name: "Default",
+    name: "Random",
     col: "anime_id",
     asc: true,
   });

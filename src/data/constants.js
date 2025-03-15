@@ -10,3 +10,11 @@ export const trending = [
   { name: "Highest rating", col: "rating_MAL", asc: false },
   { name: "Most viewed", col: "views", asc: false },
 ];
+export const animeStatus = ["Finished Airing", "Currently Airing"];
+export const animeTypes = ["TV", "Movie"];
+export const animeStudios = [
+  "A-1 Pictures",
+  "Wit Studio",
+  "Pierrot",
+  "Toei Animation",
+];

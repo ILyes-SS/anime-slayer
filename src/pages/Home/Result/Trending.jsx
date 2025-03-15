@@ -8,6 +8,7 @@ const Trending = ({ setTrending, currentTrending }) => {
       {trending.map((trend) => {
         return (
           <button
+            key={trend.name}
             className={currentTrending.name == trend.name ? "bg-blue-600" : ""}
             onClick={() => setTrending(trend)}
           >

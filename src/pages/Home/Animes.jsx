@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import AnimeList from "./AnimeList/AnimeList";
 import Result from "./Result/Result";
+import Sidebar from "../../components/sidebar/Sidebar";
 
 const Animes = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,6 +34,7 @@ const Animes = () => {
         searchText={searchText}
         trending={trending}
       />
+      <Sidebar />
     </>
   );
 };

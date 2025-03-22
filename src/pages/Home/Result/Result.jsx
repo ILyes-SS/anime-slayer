@@ -15,31 +15,25 @@ const Result = ({
   trending,
 }) => {
   return (
-    <>
-      {" "}
-      <div>Result</div>
-      <section>
-        {<p>{trending.name}</p>}
-
-        <Filterer
-          setSearchParams={setSearchParams}
-          searchParams={searchParams}
-        />
-        <div className="flex items-center border w-80 focus-within:border-indigo-500 transition duration-300 pr-3 gap-2 bg-white border-gray-500/30 h-[46px] rounded-[5px] overflow-hidden">
+    <section className="  text-gray-100">
+      <div className="bg-[#262e39] flex items-center gap-2 md:gap-3 md:px-4  xl:gap-4 xl:px-5 py-2 px-3">
+        {<p className="text-sm md:text-xl font-bold">{trending.name}</p>}
+        <div className="ml-[auto] flex items-center border min-[450px]:w-36 w-24 md:w-48 xl:w-58 focus-within:border-blue-800 transition duration-300 pr-3 gap-2 bg-[#262e39] border-gray-400/30 h-[30px] rounded-[5px] overflow-hidden">
           <input
             type="text"
-            placeholder="Search for products"
-            className="w-full h-full pl-4 outline-none placeholder-gray-500 text-sm"
+            placeholder="Search "
+            className="bg-[#182128] w-full h-full pl-3 outline-none placeholder-gray-500 text-sm text-gray-200"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
           />
 
           <svg
+            className=""
             xmlns="http://www.w3.org/2000/svg"
             x="0px"
             y="0px"
-            width="22"
-            height="22"
+            width="16"
+            height="18"
             viewBox="0 0 30 30"
             fill="#6B7280"
           >
@@ -53,18 +47,29 @@ const Result = ({
         />
 
         {display == "cols" ? (
-          <button onClick={() => setDisplay("rows")}>
-            <List size={20} />
+          <button
+            className="hover:cursor-pointer"
+            onClick={() => setDisplay("rows")}
+          >
+            <List color="#6B7280" size={18} />
           </button>
         ) : (
-          <button onClick={() => setDisplay("cols")}>
-            <LayoutGrid size={20} />
+          <button
+            className="hover:cursor-pointer"
+            onClick={() => setDisplay("cols")}
+          >
+            <LayoutGrid color="#6B7280" size={18} />
           </button>
         )}
-
+        <Filterer
+          setSearchParams={setSearchParams}
+          searchParams={searchParams}
+        />
+      </div>
+      <div className="bg-[#182128]">
         <Trending currentTrending={trending} setTrending={setTrending} />
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 

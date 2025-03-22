@@ -5,19 +5,24 @@ const AnimeCard = ({ anime, display }) => {
   return (
     <div
       className={
-        "flex flex-col gap-2 justify-center items-center text-[#adafb1]  " +
-        (display == "rows" ? "!flex-row" : "")
+        "flex flex-col gap-2 justify-center  text-[#adafb1]  " +
+        (display == "rows" ? "!flex-row w-[100%] sm:text-md md:text-xl" : "")
       }
     >
       <img
-        className={"h-[70%] " + (display == "rows" ? "!max-h-[150px]" : "")}
+        className={
+          "h-[70%] max-w-[300px]  " +
+          (display == "rows" ? "sm:!h-[250px] !h-[132px] aspect-13/17" : " ")
+        }
         src={anime.poster}
         alt=""
       />
-      <div>
-        <h1>{anime.anime_name}</h1>
-        <div className="flex gap-1.5 items-center">
-          <p>{anime.status.split(" ")[0]}</p>
+      <div className="w-[100%]">
+        <h1 className="overflow-hidden  whitespace-nowrap overflow-ellipsis   ">
+          {anime.anime_name}
+        </h1>
+        <div className="flex gap-1.5  items-center">
+          <p className="">{anime.status.split(" ")[0]}</p>
           <div className="flex items-center">
             {" "}
             <Star size={18} color="orange" fill="orange" /> {anime.rating_app}{" "}

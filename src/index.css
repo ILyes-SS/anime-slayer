@@ -5,6 +5,7 @@ body {
   padding: 0;
   box-sizing: border-box;
   overflow-x: hidden;
+  background-color: #182128;
 }
 
 @layer base {
@@ -32,7 +33,7 @@ body {
   }
 
   input[type="radio"]:checked {
-    border-color: #2562f1;
+    border-color: #3167e5;
   }
 
   input[type="radio"]:checked::before {

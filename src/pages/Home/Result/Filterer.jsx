@@ -1,6 +1,5 @@
 import { Filter } from "lucide-react";
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import FilterSection from "./FilterSection";
 import { animeStatus, animeStudios, animeTypes } from "../../../data/constants";
 
@@ -16,47 +15,60 @@ const Filterer = ({ searchParams, setSearchParams }) => {
   return (
     <>
       <button onClick={() => setShowModal(true)}>
-        <Filter size={20} />
+        <Filter className="hover:cursor-pointer" size={18} color="#6B7280" />
       </button>
       {showModal ? (
-        <form
-          className="absolute p-4 bg-white top-[50%] left-[50%]"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSearchParams({
-              ...Object.fromEntries(searchParams.entries()), // Preserve existing searchParams
-              ...filtersObj,
-            });
-            setShowModal(false);
-            return;
-          }}
-        >
-          <FilterSection
-            title={"Status"}
-            list={animeStatus}
-            isExpandable={false}
-            filters={filters}
-            setFilters={setFilters}
-          />
-          <FilterSection
-            title={"Type"}
-            list={animeTypes}
-            isExpandable={false}
-            filters={filters}
-            setFilters={setFilters}
-          />
-          <FilterSection
-            title={"Studio"}
-            list={animeStudios}
-            isExpandable={true}
-            filters={filters}
-            setFilters={setFilters}
-          />
+        <>
+          {/* Overlay */}
+          <div
+            className="fixed inset-0 bg-black opacity-50 backdrop-blur-sm z-40"
+            onClick={() => setShowModal(false)} // Close modal when clicking outside
+          ></div>
 
-          <button type="submit" className=" text-blue-600">
-            OK
-          </button>
-        </form>
+          {/* Modal */}
+          <form
+            className="max-w-[600px] absolute p-4 bg-[#262E39] 
+            top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 z-50"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSearchParams({
+                ...Object.fromEntries(searchParams.entries()), // Preserve existing searchParams
+                ...filtersObj,
+              });
+              setShowModal(false);
+              return;
+            }}
+          >
+            <FilterSection
+              title={"Status"}
+              list={animeStatus}
+              isExpandable={false}
+              filters={filters}
+              setFilters={setFilters}
+            />
+            <FilterSection
+              title={"Type"}
+              list={animeTypes}
+              isExpandable={false}
+              filters={filters}
+              setFilters={setFilters}
+            />
+            <FilterSection
+              title={"Studio"}
+              list={animeStudios}
+              isExpandable={true}
+              filters={filters}
+              setFilters={setFilters}
+            />
+
+            <button
+              type="submit"
+              className="hover:cursor-pointer text-blue-500"
+            >
+              OK
+            </button>
+          </form>
+        </>
       ) : null}
     </>
   );

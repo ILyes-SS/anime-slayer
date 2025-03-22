@@ -31,23 +31,34 @@ const FilterSection = ({ list, title, isExpandable, setFilters, filters }) => {
   }
 
   return (
-    <div>
-      <div onClick={() => setExpanded(!expanded)}>
-        {isExpandable ? <ArrowDown /> : null}
-        <h1> {title} </h1>
+    <div className=" flex mb-2 flex-col gap-2">
+      <div
+        className={
+          "py-1 px-4 rounded-2xl flex gap-2 self-center " +
+          (isExpandable ? "border-1 hover:cursor-pointer" : "")
+        }
+        onClick={() => setExpanded(!expanded)}
+      >
+        {isExpandable ? (
+          <ArrowDown
+            className={"rotate-0 " + (expanded ? "!rotate-180" : "")}
+          />
+        ) : null}
+        <h1 className="font-bold"> {title} </h1>
       </div>
       {!isExpandable || (isExpandable && expanded) ? (
-        <div>
+        <div className="flex flex-wrap gap-2">
           {" "}
           {list.map((item) => {
             return (
               <div
                 className={
-                  filters
+                  "hover:cursor-pointer bg-[#3B444D] p-1 rounded-md   " +
+                  (filters
                     .find((obj) => obj.name === title)
                     ?.value.includes(item)
-                    ? "bg-blue-600 "
-                    : ""
+                    ? "bg-blue-500 "
+                    : "")
                 }
                 key={item}
                 onClick={() => handleClick(item)}

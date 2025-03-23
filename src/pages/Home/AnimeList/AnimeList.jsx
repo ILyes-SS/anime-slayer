@@ -10,7 +10,10 @@ const cleanFilterValues = (value) => {
 };
 
 const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
-  // const { user } = useUserStore();
+  const { data: user } = useQuery({
+    queryKey: ["user"],
+    queryFn: getUser,
+  });
 
   const { data, error } = useQuery({
     queryKey: [
@@ -33,11 +36,10 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
         animes,
         cleanFilterValues(searchParams.get("Status")),
         cleanFilterValues(searchParams.get("Type")),
-        cleanFilterValues(searchParams.get("Studio"))
+        cleanFilterValues(searchParams.get("Studio")),
+        user
       ),
   });
-
-  console.log(data);
 
   const filteredAnimes = data?.filter(
     (anime) =>

@@ -1,35 +1,47 @@
 import { Star } from "lucide-react";
 import React from "react";
+import Sidebar from "../../../components/sidebar/Sidebar";
 
 const AnimeCard = ({ anime, display }) => {
   return (
-    <div
-      className={
-        "flex flex-col gap-2 justify-center  text-[#adafb1]  " +
-        (display == "rows" ? "!flex-row w-[100%] sm:text-md md:text-xl" : "")
-      }
-    >
-      <img
+    <>
+      <div
         className={
-          "h-[70%] max-w-[300px]  " +
-          (display == "rows" ? "sm:!h-[250px] !h-[132px] aspect-13/17" : " ")
+          "flex flex-col gap-2 justify-center  text-[#adafb1]  " +
+          (display == "rows" ? "!flex-row w-[100%] sm:text-md md:text-xl " : "")
         }
-        src={anime.poster}
-        alt=""
-      />
-      <div className="w-[100%]">
-        <h1 className="overflow-hidden  whitespace-nowrap overflow-ellipsis   ">
-          {anime.anime_name}
-        </h1>
-        <div className="flex gap-1.5  items-center">
-          <p className="">{anime.status.split(" ")[0]}</p>
-          <div className="flex items-center">
-            {" "}
-            <Star size={18} color="orange" fill="orange" /> {anime.rating_app}{" "}
+      >
+        <img
+          className={
+            "h-[70%]  max-w-[200px]  " +
+            (display == "rows"
+              ? "sm:!h-[250px] !h-[132px] aspect-13/17"
+              : " ") +
+            (anime.status ? "" : "!w-[clamp(100px,30dvh,500px)] ")
+          }
+          src={anime.poster}
+          alt=""
+        />
+        <div className="w-[100%]">
+          <h1 className="overflow-hidden  whitespace-nowrap overflow-ellipsis   ">
+            {anime.anime_name}
+          </h1>
+          <div className="flex gap-1.5  items-center">
+            <p className="">{anime?.status?.split(" ")[0]}</p>
+            <div className="flex items-center">
+              {" "}
+              {anime.status ? (
+                <>
+                  {" "}
+                  <Star size={18} color="orange" fill="orange" />{" "}
+                  {anime?.rating_app}{" "}
+                </>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

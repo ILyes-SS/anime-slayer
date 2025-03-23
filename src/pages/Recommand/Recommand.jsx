@@ -1,7 +1,62 @@
 import React from "react";
+import supabase from "../../config/SupabaseClient";
+import { useQuery } from "@tanstack/react-query";
+import AnimeCard from "../Home/AnimeList/AnimeCard";
+import { ArrowBigRight } from "lucide-react";
+import Sidebar from "../../components/sidebar/Sidebar";
+
+async function getRecommands() {
+  const { data, error } = await supabase.from("recommand").select(`
+    explanation,
+    loved:anime!recommand_loved_id_fkey(anime_name, poster),
+    will_love:anime!recommand_will_love_id_fkey(anime_name, poster)
+ `);
+  if (error) throw new Error("You couldnt fetch the recommandations");
+
+  return data;
+}
 
 const Recommand = () => {
-  return <div>Recommand</div>;
+  const { data } = useQuery({
+    queryKey: ["recommands"],
+    queryFn: getRecommands,
+  });
+
+  console.log(data);
+
+  return (
+    <div>
+      {" "}
+      <section className="  text-gray-100">
+        <div className="bg-[#262e39] md:px-4   xl:px-5 py-3 px-3">
+          <h1 className="text-xl font-bold">Recommandations</h1>
+        </div>{" "}
+        <div className="flex mt-10 flex-col gap-3">
+          {data?.map((recommand) => {
+            return (
+              <div className="flex p-2 flex-col bg-[#262e39]">
+                <div className="flex items-center justify-evenly">
+                  <div className="flex flex-col  items-center gap-2">
+                    <h1>if you loved</h1>
+                    <AnimeCard anime={recommand.loved} />
+                  </div>
+                  <ArrowBigRight size={50} fill="white" color="white" />
+                  <div className="flex flex-col  items-center gap-2">
+                    <h1>you will love</h1>
+                    <AnimeCard anime={recommand.will_love} />
+                  </div>
+                </div>
+                <div>
+                  <h1 className="text-xl"> {recommand.explanation} </h1>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>{" "}
+      <Sidebar />
+    </div>
+  );
 };
 
 export default Recommand;

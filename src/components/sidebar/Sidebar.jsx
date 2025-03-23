@@ -1,7 +1,14 @@
 import React, { useState } from "react";
 import User from "./User";
 import { NavLink } from "react-router-dom";
-import { Globe, Heart, History, Lightbulb } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  Heart,
+  History,
+  Lightbulb,
+} from "lucide-react";
 
 const Sidebar = () => {
   const [shown, setShown] = useState(false);
@@ -21,12 +28,12 @@ const Sidebar = () => {
         }
       >
         <button
-          className="absolute font-bold text-white bg-blue-900 py-1 pr-2 hover:cursor-pointer
+          className="pl-1 absolute font-bold text-white bg-blue-900 py-1 pr-2 hover:cursor-pointer
            rounded-r-md top-[50%] right-0 translate-x-[100%]  -translate-y-[50%] "
           onClick={() => setShown((prev) => !prev)}
         >
           {" "}
-          {shown ? "<" : ">"}
+          {shown ? <ChevronLeft /> : <ChevronRight />}
         </button>
         <User />
         <NavLink

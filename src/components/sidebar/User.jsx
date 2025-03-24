@@ -22,7 +22,7 @@ const User = () => {
   }
 
   return (
-    <div className="flex border-b-2 gap-4 p-4">
+    <div className="flex mb-2 border-b-2 gap-4 p-4">
       <div className="self-end">
         <img
           className="mix-blend-hard-light w-[50px]"

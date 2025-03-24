@@ -17,22 +17,36 @@ export async function supabaseGetAnimes(
   const orderingObj = { col: orderingCol, asc: orderingIn };
 
   if (animes === "favorites") {
-    const { data, error } = await supabase
+    let query = supabase
       .from("user-anime")
       .select(
         `
-       animes:anime!user-anime_anime_id_fkey(*)
-      `
+     animes:anime!user-anime_anime_id_fkey(*)
+    `
       )
       .eq("liked", true)
       .eq("user_id", user.id); //"user_id" exists inside user-anime
     //   .order("anime." + orderingObj.col, { ascending: orderingObj.asc });
 
+    if (status.length > 0) {
+      query = query.in("anime.status", status);
+    }
+    if (type.length > 0) {
+      query = query.in("anime.type", type);
+    }
+    if (studio.length > 0) {
+      query = query.in("anime.studio", studio);
+    }
+
+    const { data, error } = await query;
+
     if (error) {
       console.error("Error fetching favorite animes:", error);
       return null;
     }
-    const animesArray = data.map((item) => item.animes); //because query returned [{animes:{}}]
+    const animesArray = data
+      .map((item) => item.animes) //because query returned [{animes:{}}]
+      .filter((anime) => anime); //no falsy values
 
     const sortedAnimes = animesArray.sort((a, b) => {
       const valueA = a[orderingObj.col];
@@ -50,8 +64,6 @@ export async function supabaseGetAnimes(
 
       return 0;
     });
-
-    //console.log("Fetched favorites:", animesArray);
 
     return sortedAnimes;
   }
@@ -73,6 +85,7 @@ export async function supabaseGetAnimes(
     }
 
     const { data, error } = await query;
+
     if (error) {
       console.error("Error fetching all animes:", error);
       return null;

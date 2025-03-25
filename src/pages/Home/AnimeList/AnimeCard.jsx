@@ -1,13 +1,18 @@
 import { Star } from "lucide-react";
 import React from "react";
-import Sidebar from "../../../components/sidebar/Sidebar";
+import { useNavigate } from "react-router-dom";
 
 const AnimeCard = ({ anime, display }) => {
+  const navigate = useNavigate();
+  function redirectAnime() {
+    navigate(`/animePage/${anime.anime_name}`);
+  }
   return (
     <>
       <div
+        onClick={redirectAnime}
         className={
-          "flex flex-col gap-2 justify-center  text-[#adafb1]  " +
+          "flex cursor-pointer flex-col gap-2 justify-center  text-[#adafb1]  " +
           (display == "rows" ? "!flex-row w-[100%] sm:text-md md:text-xl " : "")
         }
       >

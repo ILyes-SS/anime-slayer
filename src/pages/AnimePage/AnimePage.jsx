@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink, Outlet, useParams } from "react-router-dom";
+import { NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
 import supabase from "../../config/SupabaseClient";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -22,14 +22,13 @@ const AnimePage = () => {
     queryKey: [animeName],
     queryFn: () => getAnime(animeName),
   });
-
-  console.log(anime);
+  const navigate = useNavigate();
 
   return (
     <>
       <header className="bg-[#262E39] pb-0 py-3">
         <div className="flex px-2 mb-2 items-center gap-4 text-gray-200">
-          <ArrowLeft />
+          <ArrowLeft className="cursor-pointer" onClick={() => navigate(-1)} />
           <h1 className="text-xl"> {anime?.anime_name}</h1>
         </div>
         <nav className="flex text-gray-200">

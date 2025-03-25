@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 const AnimeCard = ({ anime, display }) => {
   const navigate = useNavigate();
   function redirectAnime() {
-    navigate(`/animePage/${anime.anime_name}`);
+    navigate(`/animePage/${anime.anime_name}/description`);
   }
   return (
     <>

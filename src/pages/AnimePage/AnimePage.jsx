@@ -39,6 +39,7 @@ const AnimePage = () => {
                 : "flex-1 pb-2 text-center "
             }
             to={"description"}
+            replace={true}
           >
             Description
           </NavLink>
@@ -49,6 +50,7 @@ const AnimePage = () => {
                 : "flex-1 pb-2 text-center "
             }
             to={"episodes"}
+            replace={true}
           >
             Episodes
           </NavLink>

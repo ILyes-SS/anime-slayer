@@ -25,8 +25,8 @@ const AnimePage = () => {
   const navigate = useNavigate();
 
   return (
-    <>
-      <header className="bg-[#262E39] pb-0 py-3">
+    <div className="relative">
+      <header className="bg-[#262E39] pb-0 py-3 ">
         <div className="flex px-2 mb-2 items-center gap-4 text-gray-200">
           <ArrowLeft className="cursor-pointer" onClick={() => navigate(-1)} />
           <h1 className="text-xl"> {anime?.anime_name}</h1>
@@ -58,7 +58,7 @@ const AnimePage = () => {
         {" "}
         <Outlet context={anime} />
       </main>
-    </>
+    </div>
   );
 };
 

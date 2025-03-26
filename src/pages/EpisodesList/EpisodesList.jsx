@@ -31,7 +31,7 @@ const EpisodesList = () => {
   console.log(episodes);
 
   return (
-    <main className="relative">
+    <main className="">
       {episodes?.map((episode) => {
         return (
           <div

@@ -30,7 +30,7 @@ export const routes = [
         element: <EpisodesList />,
         children: [
           {
-            path: ":episodeNum",
+            path: ":episodeNumString",
             element: <Episode />,
           },
         ],

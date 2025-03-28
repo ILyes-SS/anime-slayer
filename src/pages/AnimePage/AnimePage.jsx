@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
 import supabase from "../../config/SupabaseClient";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
+import { getUser } from "../../utils/supabaseGetUser";
 
 async function getAnime(animeName) {
   const { data, error } = await supabase
@@ -22,6 +23,11 @@ const AnimePage = () => {
     queryKey: [animeName],
     queryFn: () => getAnime(animeName),
   });
+  const { data: user } = useQuery({
+    queryKey: ["user"],
+    queryFn: getUser,
+  });
+
   const navigate = useNavigate();
 
   return (
@@ -58,7 +64,7 @@ const AnimePage = () => {
       </header>
       <main>
         {" "}
-        <Outlet context={anime} />
+        <Outlet context={[anime, user]} />
       </main>
     </div>
   );

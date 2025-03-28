@@ -2,9 +2,55 @@ import { Heart, Star } from "lucide-react";
 import React from "react";
 import { useOutletContext } from "react-router-dom";
 import Trailer from "./Trailer";
+import supabase from "../../config/SupabaseClient";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+async function addToFavorites(userId, animeId, isLiked) {
+  const { data, error } = await supabase.from("user-anime").upsert(
+    [
+      {
+        user_id: userId,
+        anime_id: animeId,
+        liked: !isLiked,
+      },
+    ],
+    { onConflict: ["user_id", "anime_id"] } // unique stuff you need to add a sql constraint
+  );
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+  return data;
+}
+
+async function getLiked(userId, animeId) {
+  const { data, error } = await supabase
+    .from("user-anime")
+    .select("liked")
+    .eq("user_id", userId)
+    .eq("anime_id", animeId)
+    .single();
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+  return data;
+}
 
 const Description = () => {
-  const anime = useOutletContext();
+  const [anime, user] = useOutletContext();
+  const queryClient = useQueryClient();
+  const { data: isLiked } = useQuery({
+    queryKey: ["liked", user?.email, anime?.anime_id],
+    queryFn: () => getLiked(user?.id, anime?.anime_id),
+    enabled: !!anime && !!user,
+  });
+  const likeMutation = useMutation({
+    mutationFn: () => addToFavorites(user?.id, anime?.anime_id, isLiked?.liked),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["liked", user?.email, anime?.anime_id]);
+    },
+  });
 
   return (
     <>
@@ -36,7 +82,7 @@ const Description = () => {
         <div className="flex flex-col items-center">
           {" "}
           <div>
-            <Star fill="orange" color="orange" />
+            <Star size={40} fill="orange" color="orange" />
           </div>
           <p className="text-xl -mt-1 text-gray-200">
             {anime?.rating_app}
@@ -47,22 +93,28 @@ const Description = () => {
         <div className="flex flex-col items-center">
           {" "}
           <div>
-            <img className="w-[25px]" src="/images/MAL.png" alt="" />
+            <img className="w-[45px]" src="/images/MAL.png" alt="" />
           </div>
-          <p className="text-xl -mt-1 text-gray-200">
+          <p className="text-xl mt-1 text-gray-200">
             {anime?.rating_MAL}
             <span className="text-lg text-gray-400">/10</span>
           </p>
         </div>
         <div className="flex flex-col items-center">
           <div>
-            <Star color="gray" />
+            <Star size={40} color="gray" />
           </div>
           <p className="text-gray-200">Add rating</p>
         </div>
         <div className="flex flex-col items-center">
           <div>
-            <Heart color="gray" />
+            <Heart
+              onClick={() => likeMutation.mutate()}
+              className="cursor-pointer "
+              size={40}
+              fill={isLiked?.liked ? "red" : "transparent"}
+              color="gray"
+            />
           </div>
           <p className="text-gray-200 ">Like</p>
         </div>
@@ -87,7 +139,7 @@ const Description = () => {
             </div>
             <div>
               <h1 className="text-gray-50 font-bold">Episode duration</h1>
-              <p> {anime?.episode_duration}min </p>
+              <p> {anime?.episode_duration} </p>
             </div>
           </div>
 

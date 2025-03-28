@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import React from "react";
 import { Outlet, useNavigate, useOutletContext } from "react-router-dom";
 import supabase from "../../config/SupabaseClient";
-import Episode from "./Episode";
 import { Eye } from "lucide-react";
 
 async function getEpisodes(animeId) {
@@ -21,7 +20,7 @@ async function getEpisodes(animeId) {
 }
 
 const EpisodesList = () => {
-  const anime = useOutletContext();
+  const [anime, user] = useOutletContext();
   const { data: episodes } = useQuery({
     queryKey: ["episodes", anime?.anime_id],
     queryFn: () => getEpisodes(anime?.anime_id),

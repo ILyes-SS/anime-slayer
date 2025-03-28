@@ -51,7 +51,7 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
   return (
     <div
       className={
-        "grid px-1  bg-[#182128] grid-cols-[repeat(auto-fit,minmax(125px,1fr))] gap-2 " +
+        "grid px-2  bg-[#182128] grid-cols-[repeat(auto-fill,minmax(125px,1fr))] gap-2 " +
         (display === "rows" ? "!flex flex-col items-start" : "")
       }
     >

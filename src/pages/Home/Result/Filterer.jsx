@@ -27,7 +27,7 @@ const Filterer = ({ searchParams, setSearchParams }) => {
 
           {/* Modal */}
           <form
-            className="max-w-[600px] absolute p-4 bg-[#262E39] 
+            className="max-w-[600px] fixed p-4 bg-[#262E39] 
             top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 z-50"
             onSubmit={(e) => {
               e.preventDefault();

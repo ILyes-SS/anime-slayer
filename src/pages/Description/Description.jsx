@@ -1,5 +1,5 @@
 import { Heart, Star } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import Trailer from "./Trailer";
 import supabase from "../../config/SupabaseClient";
@@ -37,20 +37,77 @@ async function getLiked(userId, animeId) {
   return data;
 }
 
+async function addRating(userId, animeId, rating) {
+  const { data, error } = await supabase.from("user-anime").upsert(
+    [
+      {
+        user_id: userId,
+        anime_id: animeId,
+        rating: rating,
+      },
+    ],
+    { onConflict: ["user_id", "anime_id"] } // unique stuff you need to add a sql constraint
+  );
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+  return data;
+}
+
+async function getRating(userId, animeId) {
+  const { data, error } = await supabase
+    .from("user-anime")
+    .select("rating")
+    .eq("user_id", userId)
+    .eq("anime_id", animeId)
+    .single();
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+  return data;
+}
+
 const Description = () => {
   const [anime, user] = useOutletContext();
   const queryClient = useQueryClient();
+
   const { data: isLiked } = useQuery({
     queryKey: ["liked", user?.email, anime?.anime_id],
     queryFn: () => getLiked(user?.id, anime?.anime_id),
     enabled: !!anime && !!user,
+    onSuccess: (data) => setLike(data?.liked),
   });
+  const [like, setLike] = useState(isLiked?.liked);
+
   const likeMutation = useMutation({
-    mutationFn: () => addToFavorites(user?.id, anime?.anime_id, isLiked?.liked),
+    mutationFn: (like) => addToFavorites(user?.id, anime?.anime_id, like),
     onSuccess: () => {
       queryClient.invalidateQueries(["liked", user?.email, anime?.anime_id]);
     },
   });
+
+  const { data: ratingObj } = useQuery({
+    queryKey: ["rating", user?.email, anime?.anime_id],
+    queryFn: () => getRating(user?.id, anime?.anime_id),
+    enabled: !!anime && !!user,
+    onSuccess: (data) => setRating(data?.rating),
+  });
+
+  const [rating, setRating] = useState(ratingObj?.rating);
+
+  const ratingMutation = useMutation({
+    mutationFn: (newRating) => addRating(user?.id, anime?.anime_id, newRating),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["rating", user?.email, anime?.anime_id]);
+    },
+  });
+  const [selectedRating, setSelectedRating] = useState(null);
+  const [ratingModal, setRatingModal] = useState(false);
+  const ratings = new Array(10).fill(10);
+
+  console.log(rating);
 
   return (
     <>
@@ -102,18 +159,68 @@ const Description = () => {
         </div>
         <div className="flex flex-col items-center">
           <div>
-            <Star size={40} color="gray" />
+            <button
+              className="hover:cursor-pointer"
+              onClick={() => setRatingModal(true)}
+            >
+              {ratingObj?.rating ? (
+                <Star size={40} fill="orange" color="orange" />
+              ) : (
+                <Star size={40} color="gray" />
+              )}
+            </button>
+            {ratingModal ? (
+              <>
+                {/* Overlay */}
+                <div
+                  className="fixed inset-0 bg-black opacity-50 backdrop-blur-sm z-40"
+                  onClick={() => setRatingModal(false)} // Close modal when clicking outside
+                ></div>
+
+                {/* Modal */}
+                <form
+                  className="z-50 fixed p-4 bg-[#262E39] top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setRating(selectedRating);
+                    ratingMutation.mutate(selectedRating);
+                    setRatingModal(false);
+                    return;
+                  }}
+                >
+                  <div className="flex gap-1">
+                    {ratings.map((rate, index) => {
+                      return (
+                        <Star
+                          onClick={() => setSelectedRating(index + 1)}
+                          color={index + 1 <= selectedRating ? "orange" : ""}
+                          fill={index + 1 <= selectedRating ? "orange" : ""}
+                        />
+                      );
+                    })}
+                  </div>
+                  <button
+                    type="submit"
+                    className="hover:cursor-pointer mt-2 text-blue-400"
+                  >
+                    OK
+                  </button>
+                </form>
+              </>
+            ) : null}
           </div>
-          <p className="text-gray-200">Add rating</p>
+          <p className="text-gray-200">
+            {ratingObj?.rating ? ratingObj?.rating + "/10" : "Add rating"}
+          </p>
         </div>
         <div className="flex flex-col items-center">
           <div>
             <Heart
-              onClick={() => likeMutation.mutate()}
+              onClick={() => likeMutation.mutate(isLiked?.liked)}
               className="cursor-pointer "
               size={40}
               fill={isLiked?.liked ? "red" : "transparent"}
-              color="gray"
+              color={isLiked?.liked ? "red" : "gray"}
             />
           </div>
           <p className="text-gray-200 ">Like</p>
@@ -155,7 +262,7 @@ const Description = () => {
           </div>
         </div>
       </section>
-      <Trailer src={anime?.trailer} />
+      {anime?.trailer ? <Trailer src={anime?.trailer} /> : null}
     </>
   );
 };

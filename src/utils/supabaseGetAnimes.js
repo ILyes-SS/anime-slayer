@@ -95,13 +95,22 @@ export async function supabaseGetAnimes(
 
   if (animes === "history") {
     const { data, error } = await supabase
-      .from("anime")
-      .select()
-      .order(orderingObj.col, { ascending: orderingObj.asc });
+      .from("user-anime")
+      .select("animes:anime!user-anime_anime_id_fkey(*)")
+      .eq("user_id", user.id)
+      .not("history", "is", null) // exclude rows where history is null
+      .order("history", { ascending: false });
+
+    console.log(" result of history fetching  ", data);
+
+    const animesArray = data
+      .map((item) => item.animes) //because query returned [{animes:{}}]
+      .filter((anime) => anime); //no falsy values
+
     if (error) {
       console.error("Error fetching history animes:", error);
       return null;
     }
-    return data;
+    return animesArray;
   }
 }

@@ -43,8 +43,8 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
 
   const filteredAnimes = data?.filter(
     (anime) =>
-      anime.english_name.toLowerCase().includes(searchText.toLowerCase()) ||
-      anime.anime_name.toLowerCase().includes(searchText.toLowerCase())
+      anime.english_name?.toLowerCase().includes(searchText.toLowerCase()) ||
+      anime.anime_name?.toLowerCase().includes(searchText.toLowerCase())
   );
 
   if (error) return <h1 className="h-8">ERROR</h1>;

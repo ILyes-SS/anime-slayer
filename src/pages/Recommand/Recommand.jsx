@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import AnimeCard from "../Home/AnimeList/AnimeCard";
 import { ArrowBigRight } from "lucide-react";
 import Sidebar from "../../components/sidebar/Sidebar";
+import Loader from "../../components/Loader";
 
 async function getRecommands() {
   const { data, error } = await supabase.from("recommand").select(`
@@ -17,13 +18,19 @@ async function getRecommands() {
 }
 
 const Recommand = () => {
-  const { data } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ["recommands"],
     queryFn: getRecommands,
   });
 
-  console.log(data);
-
+  if (isLoading) {
+    return (
+      <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
+        <Loader />
+      </div>
+    );
+  }
+  if (error) return <h1 className="h-8">ERROR</h1>;
   return (
     <div>
       {" "}

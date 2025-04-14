@@ -4,6 +4,8 @@ import { supabaseGetAnimes } from "../../../utils/supabaseGetAnimes";
 import AnimeCard from "./AnimeCard";
 import { useUserStore } from "../../../context/userStore";
 import { getUser } from "../../../utils/supabaseGetUser";
+import { Link } from "react-router-dom";
+import Loader from "../../../components/Loader";
 
 const cleanFilterValues = (value) => {
   return value ? value.split(",") : [];
@@ -15,7 +17,7 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
     queryFn: getUser,
   });
 
-  const { data, error } = useQuery({
+  const { data, error, isLoading } = useQuery({
     queryKey: [
       "animes",
       animes,
@@ -47,7 +49,46 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
       anime.anime_name?.toLowerCase().includes(searchText.toLowerCase())
   );
 
+  if ((animes == "history" || animes == "favorites") && !user) {
+    return (
+      <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
+        <h1 className="text-2xl">
+          You need to login to have access to this list
+        </h1>
+        <Link
+          className="bg-blue-700 px-4 py-2 text-xl rounded-md"
+          to={"/login"}
+        >
+          Login
+        </Link>
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
+        <Loader />
+      </div>
+    );
+  }
   if (error) return <h1 className="h-8">ERROR</h1>;
+  if (filteredAnimes?.length == 0) {
+    return (
+      <div className="flex text-gray-200 gap-7 justify-center items-center flex-col mt-[10dvh]">
+        <h1 className="text-2xl">No animes are found</h1>
+        <img src="/public/images/emptyBox.png" className="h-[200px]" alt="" />
+        {animes != "all" ? (
+          <Link
+            className="bg-blue-700 px-4 py-1 text-md rounded-md"
+            to={"/animes/all"}
+          >
+            Discover animes
+          </Link>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div
       className={

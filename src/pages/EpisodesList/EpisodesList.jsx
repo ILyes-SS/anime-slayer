@@ -72,7 +72,7 @@ const EpisodesList = () => {
     queryKey: ["episodes", anime?.anime_id],
     queryFn: () => getEpisodes(anime?.anime_id),
   });
-  const { data: watchedEpisodes } = useQuery({
+  const { data: watchedEpisodes, isLoading } = useQuery({
     queryKey: ["episodes", "watched", anime?.anime_id],
     queryFn: () => getWatchedEpisodes(user?.id),
   });
@@ -89,6 +89,13 @@ const EpisodesList = () => {
   console.log("these are the episodes: ", episodes);
   console.log("these are the watched episodes: ", watchedEpisodes);
 
+  if (isLoading) {
+    return (
+      <div className="flex text-2xl text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
+        ...Loading
+      </div>
+    );
+  }
   return (
     <main className="">
       {episodes?.map((episode) => {

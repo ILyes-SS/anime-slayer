@@ -4,6 +4,7 @@ import supabase from "../../config/SupabaseClient";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { getUser } from "../../utils/supabaseGetUser";
+import Loader from "../../components/Loader";
 
 async function getAnime(animeName) {
   const { data, error } = await supabase
@@ -19,7 +20,7 @@ async function getAnime(animeName) {
 
 const AnimePage = () => {
   const { animeName } = useParams();
-  const { data: anime } = useQuery({
+  const { data: anime, isLoading } = useQuery({
     queryKey: [animeName],
     queryFn: () => getAnime(animeName),
   });
@@ -30,6 +31,13 @@ const AnimePage = () => {
 
   const navigate = useNavigate();
 
+  if (isLoading) {
+    return (
+      <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
+        <Loader />
+      </div>
+    );
+  }
   return (
     <div className="relative">
       <header className="bg-[#262E39] pb-0 py-3 ">

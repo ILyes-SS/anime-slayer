@@ -69,6 +69,42 @@ async function getRating(userId, animeId) {
   return data;
 }
 
+async function getRatingNum(animeId) {
+  const { count, error } = await supabase
+    .from("user-anime")
+    .select("*", { count: "exact", head: true })
+    .not("rating", "is", null)
+    .eq("anime_id", animeId);
+
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+
+  return count;
+}
+
+async function getRatingAvg(animeId) {
+  const { data, error } = await supabase
+    .from("user-anime")
+    .select("rating")
+    .not("rating", "is", null)
+    .eq("anime_id", animeId);
+
+  if (error) {
+    console.error("Error fetching average rating:", error.message);
+    return null;
+  }
+
+  // Calculate manually
+  if (data && data.length > 0) {
+    const sum = data.reduce((acc, curr) => acc + curr.rating, 0);
+    const average = sum / data.length;
+    return Number(average.toFixed(1)); // Returns one decimal place
+  }
+
+  return 0;
+}
 const Description = () => {
   const [anime, user] = useOutletContext();
   const queryClient = useQueryClient();
@@ -103,11 +139,22 @@ const Description = () => {
       queryClient.invalidateQueries(["rating", user?.email, anime?.anime_id]);
     },
   });
+
+  const { data: ratingsNum } = useQuery({
+    queryKey: ["rating", "count", anime?.anime_id],
+    enabled: !!anime,
+    queryFn: () => getRatingNum(anime?.anime_id),
+  });
+
+  const { data: ratingsAvg } = useQuery({
+    queryKey: ["rating", "average", anime?.anime_id],
+    enabled: !!anime,
+    queryFn: () => getRatingAvg(anime?.anime_id),
+  });
+
   const [selectedRating, setSelectedRating] = useState(null);
   const [ratingModal, setRatingModal] = useState(false);
   const ratings = new Array(10).fill(10);
-
-  console.log(rating);
 
   return (
     <>
@@ -142,10 +189,10 @@ const Description = () => {
             <Star size={40} fill="orange" color="orange" />
           </div>
           <p className="text-xl -mt-1 text-gray-200">
-            {anime?.rating_app}
+            {ratingsAvg}
             <span className="text-lg text-gray-400">/10</span>
           </p>
-          <p className="text-gray-400 -mt-1"> {anime?.rating_users} </p>
+          <p className="text-gray-400 -mt-1"> {ratingsNum ?? "0"} </p>
         </div>
         <div className="flex flex-col items-center">
           {" "}

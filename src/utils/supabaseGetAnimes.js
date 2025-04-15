@@ -101,8 +101,6 @@ export async function supabaseGetAnimes(
       .not("history", "is", null) // exclude rows where history is null
       .order("history", { ascending: false });
 
-    console.log(" result of history fetching  ", data);
-
     const animesArray = data
       .map((item) => item.animes) //because query returned [{animes:{}}]
       .filter((anime) => anime); //no falsy values

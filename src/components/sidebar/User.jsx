@@ -25,30 +25,30 @@ const User = () => {
     <div className="flex mb-2 border-b-2 gap-4 p-4">
       <div className="self-end">
         <img
-          className="mix-blend-hard-light w-[50px]"
+          className="inline-block mix-blend-hard-light w-[50px]"
           src="/images/image-removebg-preview.png"
           alt="avatar image"
         />
+        <div className="self-end ml-4 inline-block">
+          {user ? (
+            <button
+              className="bg-blue-600 text-gray-200 rounded-md py-1 px-2  hover:cursor-pointer"
+              onClick={handleLogout}
+            >
+              {" "}
+              Logout{" "}
+            </button>
+          ) : (
+            <Link
+              className="bg-blue-600 text-gray-200 rounded-md py-1 px-2  hover:cursor-pointer"
+              to={"/login"}
+            >
+              {" "}
+              Login{" "}
+            </Link>
+          )}
+        </div>
         <p className="text-gray-200"> {user?.email ?? "not loged in"} </p>
-      </div>
-      <div className="self-end">
-        {user ? (
-          <button
-            className="bg-blue-600 text-gray-200 rounded-md py-1 px-2  hover:cursor-pointer"
-            onClick={handleLogout}
-          >
-            {" "}
-            Logout{" "}
-          </button>
-        ) : (
-          <Link
-            className="bg-blue-600 text-gray-200 rounded-md py-1 px-2  hover:cursor-pointer"
-            to={"/login"}
-          >
-            {" "}
-            Login{" "}
-          </Link>
-        )}
       </div>
     </div>
   );

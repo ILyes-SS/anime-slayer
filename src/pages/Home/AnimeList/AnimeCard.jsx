@@ -1,7 +1,18 @@
 import { Star } from "lucide-react";
+import { motion } from "motion/react";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
+const childVariants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+  },
+};
 const AnimeCard = ({ anime, display }) => {
   const navigate = useNavigate();
   function redirectAnime() {
@@ -9,7 +20,8 @@ const AnimeCard = ({ anime, display }) => {
   }
   return (
     <>
-      <div
+      <motion.div
+        variants={childVariants}
         onClick={redirectAnime}
         className={
           "flex cursor-pointer flex-col gap-2 justify-center  text-[#adafb1]  " +
@@ -45,7 +57,7 @@ const AnimeCard = ({ anime, display }) => {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 };

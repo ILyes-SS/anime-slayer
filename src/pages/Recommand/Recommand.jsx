@@ -41,7 +41,10 @@ const Recommand = () => {
         <div className="flex mt-10 flex-col gap-3">
           {data?.map((recommand) => {
             return (
-              <div className="flex p-2 flex-col bg-[#262e39]">
+              <div
+                key={recommand.explanations}
+                className="flex p-2 flex-col bg-[#262e39]"
+              >
                 <div className="flex items-center justify-evenly">
                   <div className="flex flex-col  items-center gap-2">
                     <h1>if you loved</h1>

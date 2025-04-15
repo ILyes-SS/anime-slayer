@@ -85,10 +85,6 @@ const EpisodesList = () => {
 
   const navigate = useNavigate();
 
-  console.log(user?.id);
-  console.log("these are the episodes: ", episodes);
-  console.log("these are the watched episodes: ", watchedEpisodes);
-
   if (isLoading) {
     return (
       <div className="flex text-2xl text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
@@ -101,6 +97,7 @@ const EpisodesList = () => {
       {episodes?.map((episode) => {
         return (
           <div
+            key={episode?.episode_id}
             onClick={() => {
               watchMutation.mutate(episode?.episode_id);
               historyMutation.mutate();

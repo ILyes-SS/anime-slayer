@@ -6,9 +6,25 @@ import { useUserStore } from "../../../context/userStore";
 import { getUser } from "../../../utils/supabaseGetUser";
 import { Link } from "react-router-dom";
 import Loader from "../../../components/Loader";
+import { motion } from "motion/react";
 
 const cleanFilterValues = (value) => {
   return value ? value.split(",") : [];
+};
+
+const parentVariants = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+  transition: {
+    duration: 1,
+  },
 };
 
 const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
@@ -90,7 +106,10 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
     );
   }
   return (
-    <div
+    <motion.div
+      variants={parentVariants}
+      initial="hidden"
+      animate="visible"
       className={
         "grid px-2  bg-[#182128] grid-cols-[repeat(auto-fill,minmax(125px,1fr))] gap-2 " +
         (display === "rows" ? "!flex flex-col items-start" : "")
@@ -99,7 +118,7 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
       {filteredAnimes?.map((anime) => {
         return <AnimeCard key={anime.id} display={display} anime={anime} />;
       })}
-    </div>
+    </motion.div>
   );
 };
 

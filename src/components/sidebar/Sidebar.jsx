@@ -1,14 +1,7 @@
 import React, { useState } from "react";
 import User from "./User";
 import { NavLink } from "react-router-dom";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Globe,
-  Heart,
-  History,
-  Lightbulb,
-} from "lucide-react";
+import { ChevronRight, Globe, Heart, History, Lightbulb } from "lucide-react";
 
 const Sidebar = () => {
   const [shown, setShown] = useState(false);
@@ -23,7 +16,7 @@ const Sidebar = () => {
       ) : null}
       <div
         className={
-          "fixed gap-1 flex flex-col p-2 top-0 left-0 z-60 bg-[#182128] w-[max(280px,40dvw)] h-[100dvh] -translate-x-[100%] " +
+          "fixed gap-1 flex duration-500 transition-transform flex-col p-2 top-0 left-0 z-60 bg-[#182128] w-[max(280px,40dvw)] h-[100dvh] -translate-x-[100%] " +
           (shown ? "translate-x-[0px]" : "")
         }
       >
@@ -33,7 +26,11 @@ const Sidebar = () => {
           onClick={() => setShown((prev) => !prev)}
         >
           {" "}
-          {shown ? <ChevronLeft /> : <ChevronRight />}
+          <ChevronRight
+            className={
+              "transition-transform duration-500 " + (shown ? "rotate-180" : "")
+            }
+          />
         </button>
         <User />
         <NavLink

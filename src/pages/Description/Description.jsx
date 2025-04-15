@@ -239,6 +239,7 @@ const Description = () => {
                     {ratings.map((rate, index) => {
                       return (
                         <Star
+                          key={index}
                           onClick={() => setSelectedRating(index + 1)}
                           color={index + 1 <= selectedRating ? "orange" : ""}
                           fill={index + 1 <= selectedRating ? "orange" : ""}
@@ -278,7 +279,10 @@ const Description = () => {
         <div className="flex gap-2">
           {anime?.genres.map((genre) => {
             return (
-              <p className="bg-[#3B444D] text-gray-100 py-1 text-sm rounded-md px-2">
+              <p
+                key={genre}
+                className="bg-[#3B444D] text-gray-100 py-1 text-sm rounded-md px-2"
+              >
                 {" "}
                 {genre}{" "}
               </p>

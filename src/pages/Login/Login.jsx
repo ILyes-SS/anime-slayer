@@ -31,10 +31,10 @@ const Login = () => {
   return (
     <div className="h-[100dvh] flex items-center justify-center">
       <form
-        className="ring-1 p-7 rounded-2xl shadow-xl"
+        className="ring-1 p-7 flex flex-col rounded-2xl shadow-xl"
         onSubmit={submitHandler}
       >
-        <h1 className="text-4xl mb-5 text-heading font-bold text-center">
+        <h1 className="text-4xl text-gray-100 mb-5 text-heading font-bold text-center">
           Log in
         </h1>
         <TextInput
@@ -52,8 +52,11 @@ const Login = () => {
           onChange={setPassword}
         />
         <Button>Submit</Button>
-        <p>{formError}</p>
-        <Link to={"/signup"} className="hover:underline text-sm ">
+        <p className="my-2 text-center text-red-500">{formError}</p>
+        <Link
+          to={"/signup"}
+          className="hover:underline text-center text-gray-200 text-sm "
+        >
           Sign up
         </Link>
       </form>

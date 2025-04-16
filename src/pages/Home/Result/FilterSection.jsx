@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import { motion } from "motion/react";
 import React, { useState } from "react";
 
 const FilterSection = ({ list, title, isExpandable, setFilters, filters }) => {
@@ -41,13 +42,21 @@ const FilterSection = ({ list, title, isExpandable, setFilters, filters }) => {
       >
         {isExpandable ? (
           <ArrowDown
-            className={"rotate-0 " + (expanded ? "!rotate-180" : "")}
+            className={
+              "rotate-0 transition-transform duration-300 " +
+              (expanded ? "!rotate-180" : "")
+            }
           />
         ) : null}
         <h1 className="font-bold"> {title} </h1>
       </div>
       {!isExpandable || (isExpandable && expanded) ? (
-        <div className="flex flex-wrap gap-2">
+        <motion.div
+          initial={{ height: 0 }}
+          animate={{ height: "auto" }}
+          transition={{ duration: 0.3 }}
+          className="flex overflow-hidden flex-wrap gap-2"
+        >
           {" "}
           {list.map((item) => {
             return (
@@ -68,7 +77,7 @@ const FilterSection = ({ list, title, isExpandable, setFilters, filters }) => {
               </div>
             );
           })}{" "}
-        </div>
+        </motion.div>
       ) : null}
     </div>
   );

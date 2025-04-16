@@ -35,7 +35,7 @@ const SignUp = () => {
         className="ring-1 p-7 rounded-2xl shadow-xl"
         onSubmit={submitHandler}
       >
-        <h1 className="text-4xl mb-5 text-heading font-bold text-center">
+        <h1 className="text-4xl text-gray-100 mb-5 text-heading font-bold text-center">
           Sign up
         </h1>
         <TextInput
@@ -60,7 +60,7 @@ const SignUp = () => {
           onChange={setConfirm}
         />
         <Button>Submit</Button>
-        <p>{formError}</p>
+        <p className="my-2 text-center text-red-500">{formError}</p>
       </form>
     </div>
   );

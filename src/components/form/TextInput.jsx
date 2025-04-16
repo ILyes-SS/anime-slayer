@@ -3,7 +3,7 @@ import React from "react";
 const TextInput = ({ value, onChange, placeholder, label, type }) => {
   return (
     <div className="max-w-xl mb-3 mx-auto px-4 sm:px-0">
-      <label className="block text-gray-500 dark:text-gray-400 text-sm font-medium mb-2">
+      <label className="block text-gray-200 dark:text-gray-400 text-sm font-medium mb-2">
         {label}
       </label>
       <div className="relative">

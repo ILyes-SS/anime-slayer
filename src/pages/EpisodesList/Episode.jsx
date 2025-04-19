@@ -3,7 +3,7 @@ import React from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 
 const Episode = () => {
-  const episodes = useOutletContext();
+  const [episodes, watchMutation] = useOutletContext();
   const { episodeNumString, animeName } = useParams();
   const navigate = useNavigate();
 
@@ -19,21 +19,29 @@ const Episode = () => {
           {episodeNum - 1 !== 0 ? (
             <ChevronLeft
               className="hover:cursor-pointer"
-              onClick={() =>
+              onClick={() => {
+                const prevEpisode = episodes?.find(
+                  (epi) => epi?.episode_num === episodeNum - 1
+                );
+                watchMutation.mutate(prevEpisode?.episode_id);
                 navigate(`/animePage/${animeName}/episodes/${episodeNum - 1}`, {
                   replace: true,
-                })
-              }
+                });
+              }}
             />
           ) : null}
           {episodeNum + 1 <= episodes?.length ? (
             <ChevronRight
               className="hover:cursor-pointer"
-              onClick={() =>
+              onClick={() => {
+                const nextEpisode = episodes?.find(
+                  (epi) => epi?.episode_num === episodeNum + 1
+                );
+                watchMutation.mutate(nextEpisode?.episode_id);
                 navigate(`/animePage/${animeName}/episodes/${episodeNum + 1}`, {
                   replace: true, // so that the back button takes me directly out the episodes pages
-                })
-              }
+                });
+              }}
             />
           ) : null}
         </div>{" "}

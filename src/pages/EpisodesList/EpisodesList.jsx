@@ -144,10 +144,8 @@ const EpisodesList = () => {
             />
           </div>
         );
-
-        // <Episode key={episode.id} episode={episode} />;
       })}
-      <Outlet context={episodes} />
+      <Outlet context={[episodes, watchMutation]} />
     </main>
   );
 };

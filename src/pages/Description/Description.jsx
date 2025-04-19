@@ -192,7 +192,7 @@ const Description = () => {
           <div>
             <button
               className="hover:cursor-pointer"
-              onClick={() => setRatingModal(true)}
+              onClick={user ? () => setRatingModal(true) : null}
             >
               {ratingObj?.rating ? (
                 <Star size={40} fill="orange" color="orange" />
@@ -248,7 +248,7 @@ const Description = () => {
         <div className="flex flex-col items-center">
           <div>
             <Heart
-              onClick={() => likeMutation.mutate(like)}
+              onClick={user ? () => likeMutation.mutate(like) : null}
               className="cursor-pointer "
               size={40}
               fill={like ? "red" : "transparent"}

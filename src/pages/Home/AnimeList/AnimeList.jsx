@@ -40,7 +40,6 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
       {
         order: searchParams.get("order"),
         asc: searchParams.get("asc"),
-        trending: trending.name,
         status: searchParams.get("Status"),
         type: searchParams.get("Type"),
         studio: searchParams.get("Studio"),
@@ -50,7 +49,6 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
       supabaseGetAnimes(
         searchParams.get("order"),
         searchParams.get("asc") === "true",
-        trending,
         animes,
         cleanFilterValues(searchParams.get("Status")),
         cleanFilterValues(searchParams.get("Type")),

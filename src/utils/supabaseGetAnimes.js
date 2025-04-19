@@ -3,17 +3,14 @@ import supabase from "../config/SupabaseClient";
 export async function supabaseGetAnimes(
   orderBy,
   asc,
-  trending,
   animes,
   status = [],
   type = [],
   studio = [],
   user
 ) {
-  const order = orderBy ?? "anime_id"; // if there are no filters
-  const ascending = asc ?? true;
-  const orderingCol = order === "anime_id" ? trending.col : order;
-  const orderingIn = order === "anime_id" ? trending.asc : ascending;
+  const orderingCol = orderBy ?? "anime_id"; // if there are no filters
+  const orderingIn = asc ?? true;
   const orderingObj = { col: orderingCol, asc: orderingIn };
 
   if (animes === "favorites") {

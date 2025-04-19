@@ -4,6 +4,8 @@ export const order = [
   { name: "episodes (asc)", col: "episodes_num", asc: true },
   { name: "episodes (desc)", col: "episodes_num", asc: false },
   { name: "name", col: "anime_name", asc: true },
+  { name: "most viewed", col: "views", asc: false },
+  { name: "highest rating", col: "rating_app", asc: false },
 ];
 export const trending = [
   { name: "Random", col: "anime_id", asc: true },

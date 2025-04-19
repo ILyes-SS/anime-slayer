@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Orderer from "./Orderer";
 import { LayoutGrid, List } from "lucide-react";
-import Trending from "./Trending";
 import Filterer from "./Filterer";
+import { order } from "../../../data/constants";
 
 const Result = ({
   searchParams,
@@ -11,13 +11,29 @@ const Result = ({
   setDisplay,
   searchText,
   setSearchText,
-  setTrending,
-  trending,
 }) => {
+  const [selectedOrder, setSelectedOrder] = useState(null);
+
+  // const selectedOrder = order.find(
+  //   (ord) =>
+  //     (ord.col === searchParams.get("order") &&
+  //       ord.asc === Boolean(searchParams.get("asc"))) ||
+  //     null
+  // );
+  useEffect(() => {
+    const currentOrder = order.find(
+      (o) =>
+        o.col === searchParams.get("order") &&
+        o.asc === (searchParams.get("asc") === "true")
+    );
+    setSelectedOrder(currentOrder);
+  }, [searchParams]);
+
+  // const orderName = selectedOrder ? selectedOrder?.name : null;
   return (
     <section className="  text-gray-100">
       <div className="bg-[#262e39] flex items-center gap-2 md:gap-3 md:px-4  xl:gap-4 xl:px-5 py-2 px-3">
-        {<p className="text-sm md:text-xl font-bold">{trending.name}</p>}
+        {<p className="text-sm md:text-xl font-bold">{selectedOrder?.name}</p>}
         <div className="ml-[auto] flex items-center border min-[450px]:w-36 w-24 md:w-48 xl:w-58 focus-within:border-blue-800 transition duration-300 pr-3 gap-2 bg-[#262e39] border-gray-400/30 h-[30px] rounded-[5px] overflow-hidden">
           <input
             type="text"
@@ -65,9 +81,6 @@ const Result = ({
           setSearchParams={setSearchParams}
           searchParams={searchParams}
         />
-      </div>
-      <div className="bg-[#182128]">
-        <Trending currentTrending={trending} setTrending={setTrending} />
       </div>
     </section>
   );

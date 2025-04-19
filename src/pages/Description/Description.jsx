@@ -84,27 +84,6 @@ async function getRatingNum(animeId) {
   return count;
 }
 
-async function getRatingAvg(animeId) {
-  const { data, error } = await supabase
-    .from("user-anime")
-    .select("rating")
-    .not("rating", "is", null)
-    .eq("anime_id", animeId);
-
-  if (error) {
-    console.error("Error fetching average rating:", error.message);
-    return null;
-  }
-
-  // Calculate manually
-  if (data && data.length > 0) {
-    const sum = data.reduce((acc, curr) => acc + curr.rating, 0);
-    const average = sum / data.length;
-    return Number(average.toFixed(1)); // Returns one decimal place
-  }
-
-  return 0;
-}
 const Description = () => {
   const [anime, user] = useOutletContext();
   const queryClient = useQueryClient();
@@ -117,8 +96,14 @@ const Description = () => {
   });
   const [like, setLike] = useState(isLiked?.liked);
 
+  // Add immediate feedback for like and rating actions
   const likeMutation = useMutation({
-    mutationFn: (like) => addToFavorites(user?.id, anime?.anime_id, like),
+    mutationFn: (like) => {
+      return addToFavorites(user?.id, anime?.anime_id, like);
+    },
+    onMutate: () => {
+      setLike((prev) => !prev); // Immediate UI update
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(["liked", user?.email, anime?.anime_id]);
     },
@@ -134,7 +119,12 @@ const Description = () => {
   const [rating, setRating] = useState(ratingObj?.rating);
 
   const ratingMutation = useMutation({
-    mutationFn: (newRating) => addRating(user?.id, anime?.anime_id, newRating),
+    mutationFn: (newRating) => {
+      return addRating(user?.id, anime?.anime_id, newRating);
+    },
+    onMutate: ({ newRating }) => {
+      setRating(newRating); // Immediate UI update
+    },
     onSuccess: () => {
       queryClient.invalidateQueries(["rating", user?.email, anime?.anime_id]);
     },
@@ -144,12 +134,6 @@ const Description = () => {
     queryKey: ["rating", "count", anime?.anime_id],
     enabled: !!anime,
     queryFn: () => getRatingNum(anime?.anime_id),
-  });
-
-  const { data: ratingsAvg } = useQuery({
-    queryKey: ["rating", "average", anime?.anime_id],
-    enabled: !!anime,
-    queryFn: () => getRatingAvg(anime?.anime_id),
   });
 
   const [selectedRating, setSelectedRating] = useState(null);
@@ -189,7 +173,7 @@ const Description = () => {
             <Star size={40} fill="orange" color="orange" />
           </div>
           <p className="text-xl -mt-1 text-gray-200">
-            {ratingsAvg}
+            {anime?.rating_app}
             <span className="text-lg text-gray-400">/10</span>
           </p>
           <p className="text-gray-400 -mt-1"> {ratingsNum ?? "0"} </p>
@@ -264,11 +248,11 @@ const Description = () => {
         <div className="flex flex-col items-center">
           <div>
             <Heart
-              onClick={() => likeMutation.mutate(isLiked?.liked)}
+              onClick={() => likeMutation.mutate(like)}
               className="cursor-pointer "
               size={40}
-              fill={isLiked?.liked ? "red" : "transparent"}
-              color={isLiked?.liked ? "red" : "gray"}
+              fill={like ? "red" : "transparent"}
+              color={like ? "red" : "gray"}
             />
           </div>
           <p className="text-gray-200 ">Like</p>

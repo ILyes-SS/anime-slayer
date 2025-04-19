@@ -41,7 +41,7 @@ async function addToWatched(userId, episodeId) {
         watched: true,
       },
     ],
-    { onConflict: ["user_id", "episode_id"] } // unique stuff you need to add a sql constraint
+    { onConflict: ["user_id", "episode_id"] }
   );
   if (error) {
     console.log(error.message);
@@ -66,6 +66,28 @@ async function addToHistory(userId, animeId) {
   }
   return data;
 }
+async function updateViews(animeId) {
+  //this count how many users have this anime in their watch history
+  const { count, error } = await supabase
+    .from("user-anime")
+    .select("*", { count: "exact", head: true })
+    .not("history", "is", null)
+    .eq("anime_id", animeId);
+
+  const { data, error: animeError } = await supabase
+    .from("anime")
+    .update({ views: count })
+    .eq("anime_id", animeId);
+
+  if (animeError) {
+    console.error("Error updating views:", animeError);
+  }
+  if (error) {
+    console.log(error.message);
+    return;
+  }
+  return data;
+}
 const EpisodesList = () => {
   const [anime, user] = useOutletContext();
   const { data: episodes } = useQuery({
@@ -81,6 +103,9 @@ const EpisodesList = () => {
   });
   const historyMutation = useMutation({
     mutationFn: () => addToHistory(user?.id, anime?.anime_id),
+  });
+  const viewsMutation = useMutation({
+    mutationFn: () => updateViews(anime?.anime_id),
   });
 
   const navigate = useNavigate();
@@ -101,6 +126,7 @@ const EpisodesList = () => {
             onClick={() => {
               watchMutation.mutate(episode?.episode_id);
               historyMutation.mutate();
+              viewsMutation.mutate();
               navigate(`${episode.episode_num}`);
             }}
             className="flex hover:cursor-pointer px-3 py-1 text-gray-200 items-center justify-between"

@@ -58,7 +58,7 @@ const AnimeCard = ({ anime, display, small }) => {
                 <>
                   {" "}
                   <Star size={18} color="orange" fill="orange" />{" "}
-                  {anime?.rating_app}{" "}
+                  {anime?.rating_app?.toFixed(2)}{" "}
                 </>
               ) : null}
             </div>

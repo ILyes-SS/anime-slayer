@@ -90,7 +90,7 @@ const AnimeList = ({ searchParams, display, searchText, animes }) => {
     return (
       <div className="flex text-gray-200 gap-7 justify-center items-center flex-col mt-[10dvh]">
         <h1 className="text-2xl">No animes are found</h1>
-        <img src="/public/images/emptyBox.png" className="h-[200px]" alt="" />
+        <img src="/images/emptyBox.png" className="h-[200px]" alt="" />
         {animes != "all" ? (
           <Link
             className="bg-blue-700 px-4 py-1 text-md rounded-md"

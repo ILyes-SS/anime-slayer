@@ -173,7 +173,7 @@ const Description = () => {
             <Star size={40} fill="orange" color="orange" />
           </div>
           <p className="text-xl -mt-1 text-gray-200">
-            {anime?.rating_app}
+            {anime?.rating_app?.toFixed(2)}
             <span className="text-lg text-gray-400">/10</span>
           </p>
           <p className="text-gray-400 -mt-1"> {ratingsNum ?? "0"} </p>

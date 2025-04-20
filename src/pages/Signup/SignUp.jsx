@@ -30,7 +30,7 @@ const SignUp = () => {
     navigate("/animes/all", { replace: true });
   }
   return (
-    <div className="h-[100dvh] flex items-center justify-center">
+    <div className="h-[100dvh] p-4 flex items-center justify-center">
       <form
         className="ring-1 p-7 rounded-2xl shadow-xl"
         onSubmit={submitHandler}

@@ -7,11 +7,7 @@ export const order = [
   { name: "most viewed", col: "views", asc: false },
   { name: "highest rating", col: "rating_app", asc: false },
 ];
-export const trending = [
-  { name: "Random", col: "anime_id", asc: true },
-  { name: "Highest rating", col: "rating_MAL", asc: false },
-  { name: "Most viewed", col: "views", asc: false },
-];
+
 export const animeStatus = ["Finished Airing", "Currently Airing"];
 export const animeTypes = ["TV", "Movie"];
 export const animeStudios = [

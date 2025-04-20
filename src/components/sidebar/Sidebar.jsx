@@ -16,7 +16,7 @@ const Sidebar = () => {
       ) : null}
       <div
         className={
-          "fixed gap-1 flex duration-500 transition-transform flex-col p-2 top-0 left-0 z-60 bg-[#182128] w-[max(280px,40dvw)] h-[100dvh] -translate-x-[100%] " +
+          "fixed gap-1 flex duration-500 transition-transform flex-col p-2 top-0 left-0 z-60 bg-[#182128] w-[max(220px,40dvw)] h-[100dvh] -translate-x-[100%] " +
           (shown ? "translate-x-[0px]" : "")
         }
       >

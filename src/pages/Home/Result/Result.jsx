@@ -38,7 +38,7 @@ const Result = ({
           <input
             type="text"
             placeholder="Search "
-            className="bg-[#182128] w-full h-full pl-3 outline-none placeholder-gray-500 text-sm text-gray-200"
+            className="bg-[#182128] w-full h-full pl-0.5 outline-none placeholder-gray-500 text-sm text-gray-200"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
           />

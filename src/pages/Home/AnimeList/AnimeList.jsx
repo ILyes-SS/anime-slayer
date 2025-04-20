@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import React from "react";
 import { supabaseGetAnimes } from "../../../utils/supabaseGetAnimes";
 import AnimeCard from "./AnimeCard";
-import { useUserStore } from "../../../context/userStore";
 import { getUser } from "../../../utils/supabaseGetUser";
 import { Link } from "react-router-dom";
 import Loader from "../../../components/Loader";
@@ -27,7 +26,7 @@ const parentVariants = {
   },
 };
 
-const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
+const AnimeList = ({ searchParams, display, searchText, animes }) => {
   const { data: user } = useQuery({
     queryKey: ["user"],
     queryFn: getUser,
@@ -66,7 +65,7 @@ const AnimeList = ({ searchParams, display, searchText, trending, animes }) => {
   if ((animes == "history" || animes == "favorites") && !user) {
     return (
       <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
-        <h1 className="text-2xl">
+        <h1 className="text-2xl text-center ">
           You need to login to have access to this list
         </h1>
         <Link

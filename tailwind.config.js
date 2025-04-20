@@ -16,6 +16,9 @@ module.exports = {
         heading: "Bebas",
         body: "Poppins",
       },
+      screens: {
+        lt400: { max: "399px" },
+      },
     },
   },
   plugins: [],

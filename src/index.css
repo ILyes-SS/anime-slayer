@@ -8,17 +8,6 @@ body {
   background-color: #182128;
 }
 
-@layer base {
-  @font-face {
-    font-family: "Poppins";
-    src: url("../public/fonts/Poppins-Regular.ttf");
-  }
-  @font-face {
-    font-family: "Bebas";
-    src: url("../public/fonts/BebasNeue-Regular.ttf");
-  }
-}
-
 @layer utilities {
   input[type="radio"] {
     appearance: none;

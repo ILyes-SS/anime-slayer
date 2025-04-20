@@ -13,7 +13,7 @@ const childVariants = {
     y: 0,
   },
 };
-const AnimeCard = ({ anime, display }) => {
+const AnimeCard = ({ anime, display, small }) => {
   const navigate = useNavigate();
   function redirectAnime() {
     navigate(`/animePage/${anime.anime_name}/description`);
@@ -32,15 +32,22 @@ const AnimeCard = ({ anime, display }) => {
           className={
             "h-[70%]  max-w-[200px]  " +
             (display == "rows"
-              ? "sm:!h-[250px] !h-[132px] aspect-13/17"
+              ? "sm:!h-[250px] !h-[132px] aspect-13/17 "
               : " ") +
-            (anime.status ? "" : "!w-[clamp(100px,30dvh,500px)] ")
+            (anime.status ? " " : "!w-[clamp(100px,30dvh,500px)] ") +
+            (small ? " self-center" : "")
           }
           src={anime.poster}
           alt=""
         />
         <div className="w-[100%]">
-          <h1 className="overflow-hidden  whitespace-nowrap overflow-ellipsis   ">
+          <h1
+            className={
+              display == "rows"
+                ? ""
+                : "overflow-hidden whitespace-nowrap overflow-ellipsis   "
+            }
+          >
             {anime.anime_name}
           </h1>
           <div className="flex gap-1.5  items-center">

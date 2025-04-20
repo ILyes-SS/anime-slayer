@@ -38,26 +38,34 @@ const Recommand = () => {
         <div className="bg-[#262e39] md:px-4   xl:px-5 py-3 px-3">
           <h1 className="text-xl font-bold">Recommandations</h1>
         </div>{" "}
-        <div className="flex mt-10 flex-col gap-3">
+        <div className="flex mt-10 flex-col gap-5 px-2 md:px-4 lg:px-6">
           {data?.map((recommand) => {
             return (
               <div
-                key={recommand.explanations}
-                className="flex p-2 flex-col bg-[#262e39]"
+                key={recommand.explanation}
+                className="flex p-3 md:p-4 flex-col bg-[#262e39] rounded-lg"
               >
-                <div className="flex items-center justify-evenly">
-                  <div className="flex flex-col  items-center gap-2">
-                    <h1>if you loved</h1>
-                    <AnimeCard anime={recommand.loved} />
+                <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-evenly mb-4">
+                  <div className="flex flex-col items-center gap-2">
+                    <h1 className="text-lg md:text-xl">if you loved</h1>
+                    <AnimeCard anime={recommand.loved} small={true} />
                   </div>
-                  <ArrowBigRight size={50} fill="white" color="white" />
-                  <div className="flex flex-col  items-center gap-2">
-                    <h1>you will love</h1>
-                    <AnimeCard anime={recommand.will_love} />
+                  <ArrowBigRight
+                    className="rotate-90 sm:rotate-0"
+                    size={40}
+                    fill="white"
+                    color="white"
+                  />
+                  <div className="flex flex-col items-center gap-2">
+                    <h1 className="text-lg md:text-xl">you will love</h1>
+                    <AnimeCard anime={recommand.will_love} small={true} />
                   </div>
                 </div>
-                <div>
-                  <h1 className="text-xl"> {recommand.explanation} </h1>
+                <div className="px-2 md:px-4">
+                  <h1 className="text-lg md:text-xl text-center sm:text-left">
+                    {" "}
+                    {recommand.explanation}{" "}
+                  </h1>
                 </div>
               </div>
             );

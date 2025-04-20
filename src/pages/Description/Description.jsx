@@ -166,7 +166,7 @@ const Description = () => {
           </div>
         </div>
       </section>
-      <section className="flex justify-around py-3 pt-5">
+      <section className="flex items-center justify-around py-3 pt-5">
         <div className="flex flex-col items-center">
           {" "}
           <div>
@@ -210,7 +210,7 @@ const Description = () => {
 
                 {/* Modal */}
                 <form
-                  className="z-50 fixed p-4 bg-[#262E39] top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2"
+                  className="z-50 fixed p-4 bg-[#262E39] top-[50%] max-w-[95dvw]  left-[50%] transform -translate-x-1/2 -translate-y-1/2"
                   onSubmit={(e) => {
                     e.preventDefault();
                     setRating(selectedRating);

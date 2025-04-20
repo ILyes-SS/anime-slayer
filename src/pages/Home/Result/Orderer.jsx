@@ -40,7 +40,7 @@ const Orderer = ({ setSearchParams, searchParams }) => {
               animate={{ x: 0 }}
               exit={{ x: "80dvw" }}
               transition={{ type: "spring", duration: 0.5 }}
-              className="z-50 fixed p-4 bg-[#262E39] top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2"
+              className="z-50 fixed min-w-[200px] p-4 bg-[#262E39] top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2"
               onSubmit={(e) => {
                 e.preventDefault();
                 setSearchParams((prevParams) => {

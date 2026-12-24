@@ -1,8 +1,17 @@
+import { useQueryClient } from "@tanstack/react-query";
+import Message from "./Message";
+
 const ErrorMessage = () => {
+  const queryClient = useQueryClient();
   return (
-    <h1 className="text-gray-200 text-xl text-center mt-[10dvh]">
-      Something went wrong. Please try again.
-    </h1>
+    <Message
+      title="We couldn't load this"
+      text="The server didn't answer. Check your connection and try again."
+    >
+      <button className="btn-primary" onClick={() => queryClient.resetQueries()}>
+        Try again
+      </button>
+    </Message>
   );
 };
 

@@ -1,11 +1,11 @@
 export const order = [
-  { name: "date of addition (oldest)", col: "created_at", asc: true },
-  { name: "date of addition (newest)", col: "created_at", asc: false },
-  { name: "episodes (asc)", col: "episodes_num", asc: true },
-  { name: "episodes (desc)", col: "episodes_num", asc: false },
-  { name: "name", col: "anime_name", asc: true },
-  { name: "most viewed", col: "views", asc: false },
-  { name: "highest rating", col: "rating_app", asc: false },
+  { name: "Recently added", col: "created_at", asc: false },
+  { name: "Oldest added", col: "created_at", asc: true },
+  { name: "Most viewed", col: "views", asc: false },
+  { name: "Highest rated", col: "rating_app", asc: false },
+  { name: "Name", col: "anime_name", asc: true },
+  { name: "Fewest episodes", col: "episodes_num", asc: true },
+  { name: "Most episodes", col: "episodes_num", asc: false },
 ];
 
 export function findOrder(searchParams) {
@@ -16,11 +16,16 @@ export function findOrder(searchParams) {
   );
 }
 
-export const animeStatus = ["Finished Airing", "Currently Airing"];
-export const animeTypes = ["TV", "Movie"];
-export const animeStudios = [
-  "A-1 Pictures",
-  "Wit Studio",
-  "Pierrot",
-  "Toei Animation",
+export const filters = [
+  { name: "Status", col: "status", values: ["Finished Airing", "Currently Airing"] },
+  { name: "Type", col: "type", values: ["TV", "Movie"] },
+  {
+    name: "Studio",
+    col: "studio",
+    values: ["A-1 Pictures", "Wit Studio", "Pierrot", "Toei Animation"],
+  },
 ];
+
+export function selectedValues(searchParams, name) {
+  return searchParams.get(name)?.split(",").filter(Boolean) ?? [];
+}

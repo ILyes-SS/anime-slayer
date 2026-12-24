@@ -8,4 +8,4 @@ Browse animes, watch episodes, and keep favorites, ratings and a watch history. 
 2. Copy `.env.example` to `.env` and fill in the project URL and anon key from Supabase (Project Settings > API). Without them the app cannot start.
 3. `npm run dev`
 
-When deploying, set the same two variables on the host. `vercel.json` makes page refreshes work on Vercel.
+When deploying, set the same two variables on the host. `public/_redirects` makes page refreshes work on Netlify.

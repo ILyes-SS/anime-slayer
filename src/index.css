@@ -1,39 +1,70 @@
 @import "tailwindcss";
+@import "@fontsource/bebas-neue/latin.css";
+@import "@fontsource/bebas-neue/latin-ext.css";
+@import "@fontsource-variable/figtree";
 
-body {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  overflow-x: hidden;
-  background-color: #182128;
+@theme {
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Figtree Variable", sans-serif;
+  --color-page: #141b21;
+  --color-surface: #1c252d;
+  --color-raised: #28343f;
+  --color-ink: #eaf0f5;
+  --color-muted: #9dabb8;
+  --color-accent: #2f6bea;
+  --color-accent-soft: #8fb3ff;
+  --color-star: #ffa62b;
+  --color-like: #ff4f63;
 }
 
-@layer utilities {
-  input[type="radio"] {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    width: 20px;
-    height: 20px;
-    border: 2px solid #666;
-    border-radius: 50%;
-    position: relative;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  button,
+  select,
+  summary {
     cursor: pointer;
   }
 
-  input[type="radio"]:checked {
-    border-color: #3167e5;
+  button:disabled {
+    cursor: default;
   }
 
-  input[type="radio"]:checked::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    background: #2562f1;
-    border-radius: 50%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+}
+
+/* The slanted cut used on the logo, posters and buttons */
+@utility slash {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut, 0.75rem)) 100%, 0 100%);
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 font-semibold transition-colors disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-[#2559c9];
+}
+
+@utility btn-quiet {
+  @apply btn bg-raised text-ink hover:bg-[#34424f];
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop {
+    animation: pop 0.25s ease-out;
   }
 }

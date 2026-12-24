@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { order } from "../../../data/constants";
+import React, { useState } from "react";
+import { findOrder, order } from "../../../data/constants";
 import { ArrowDownUp } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -7,18 +7,14 @@ const Orderer = ({ setSearchParams, searchParams }) => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showModal, setShowModal] = useState(false);
 
-  useEffect(() => {
-    const currentOrder = order.find(
-      (o) =>
-        o.col === searchParams.get("order") &&
-        o.asc === (searchParams.get("asc") === "true")
-    );
-    setSelectedOrder(currentOrder);
-  }, [searchParams]);
+  function openModal() {
+    setSelectedOrder(findOrder(searchParams));
+    setShowModal(true);
+  }
 
   return (
     <>
-      <button onClick={() => setShowModal(true)}>
+      <button aria-label="Order" onClick={openModal}>
         <ArrowDownUp
           className="hover:cursor-pointer"
           size={18}
@@ -69,9 +65,8 @@ const Orderer = ({ setSearchParams, searchParams }) => {
                         name="order"
                         value={order.col}
                         checked={
-                          selectedOrder &&
-                          order.col === selectedOrder.col &&
-                          order.asc === selectedOrder.asc
+                          order.col === selectedOrder?.col &&
+                          order.asc === selectedOrder?.asc
                         }
                         onChange={() => setSelectedOrder(order)}
                         required
@@ -81,6 +76,7 @@ const Orderer = ({ setSearchParams, searchParams }) => {
                 );
               })}
               <button
+                type="button"
                 className="hover:cursor-pointer text-blue-400"
                 onClick={() => {
                   setSearchParams((prevParams) => {
@@ -93,7 +89,7 @@ const Orderer = ({ setSearchParams, searchParams }) => {
                   return;
                 }}
               >
-                Cancel
+                Reset
               </button>
               <button
                 type="submit"

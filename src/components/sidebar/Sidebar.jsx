@@ -23,6 +23,7 @@ const Sidebar = () => {
         <button
           className="pl-1 absolute font-bold text-white bg-blue-900 py-1 pr-2 hover:cursor-pointer
            rounded-r-md top-[50%] right-0 translate-x-[100%]  -translate-y-[50%] "
+          aria-label={shown ? "Close menu" : "Open menu"}
           onClick={() => setShown((prev) => !prev)}
         >
           {" "}
@@ -42,7 +43,7 @@ const Sidebar = () => {
           }
         >
           {" "}
-          Recommandation <Lightbulb />
+          Recommendations <Lightbulb />
         </NavLink>
 
         <NavLink

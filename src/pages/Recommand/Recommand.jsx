@@ -5,6 +5,7 @@ import AnimeCard from "../Home/AnimeList/AnimeCard";
 import { ArrowBigRight } from "lucide-react";
 import Sidebar from "../../components/sidebar/Sidebar";
 import Loader from "../../components/Loader";
+import ErrorMessage from "../../components/ErrorMessage";
 
 async function getRecommands() {
   const { data, error } = await supabase.from("recommand").select(`
@@ -12,7 +13,7 @@ async function getRecommands() {
     loved:anime!recommand_loved_id_fkey(anime_name, poster),
     will_love:anime!recommand_will_love_id_fkey(anime_name, poster)
  `);
-  if (error) throw new Error("You couldnt fetch the recommandations");
+  if (error) throw new Error("You couldn't fetch the recommendations");
 
   return data;
 }
@@ -30,13 +31,13 @@ const Recommand = () => {
       </div>
     );
   }
-  if (error) return <h1 className="h-8">ERROR</h1>;
+  if (error) return <ErrorMessage />;
   return (
     <div>
       {" "}
       <section className="  text-gray-100">
         <div className="bg-[#262e39] md:px-4   xl:px-5 py-3 px-3">
-          <h1 className="text-xl font-bold">Recommandations</h1>
+          <h1 className="text-xl font-bold">Recommendations</h1>
         </div>{" "}
         <div className="flex mt-10 flex-col gap-5 px-2 md:px-4 lg:px-6">
           {data?.map((recommand) => {

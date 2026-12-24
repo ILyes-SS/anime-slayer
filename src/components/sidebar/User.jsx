@@ -1,24 +1,20 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { Link } from "react-router-dom";
 import { getUser } from "../../utils/supabaseGetUser";
 import supabase from "../../config/SupabaseClient";
 
 const User = () => {
-  const {
-    data: user,
-    error,
-    refetch,
-  } = useQuery({
+  const queryClient = useQueryClient();
+  const { data: user } = useQuery({
     queryKey: ["user"],
     queryFn: getUser,
   });
 
   async function handleLogout() {
     const { error } = await supabase.auth.signOut();
-    if (error) console.log(error.message);
-    else console.log("you logged out successfuly");
-    refetch();
+    if (error) console.error("Error logging out:", error);
+    else queryClient.setQueryData(["user"], null);
   }
 
   return (
@@ -48,7 +44,7 @@ const User = () => {
             </Link>
           )}
         </div>
-        <p className="text-gray-200"> {user?.email ?? "not loged in"} </p>
+        <p className="text-gray-200"> {user?.email ?? "not logged in"} </p>
       </div>
     </div>
   );

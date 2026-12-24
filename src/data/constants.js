@@ -8,6 +8,14 @@ export const order = [
   { name: "highest rating", col: "rating_app", asc: false },
 ];
 
+export function findOrder(searchParams) {
+  return order.find(
+    (o) =>
+      o.col === searchParams.get("order") &&
+      o.asc === (searchParams.get("asc") === "true")
+  );
+}
+
 export const animeStatus = ["Finished Airing", "Currently Airing"];
 export const animeTypes = ["TV", "Movie"];
 export const animeStudios = [

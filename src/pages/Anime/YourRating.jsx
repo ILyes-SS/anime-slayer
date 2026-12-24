@@ -49,7 +49,7 @@ const YourRating = ({ anime, ratingCount }) => {
             aria-label={`Rate ${value} out of 10`}
             aria-pressed={value === rating}
             disabled={isLoading}
-            className="px-1 py-2 max-sm:flex-1"
+            className="px-1 py-2.5 max-sm:px-0 max-sm:flex-1"
             onMouseEnter={() => setHovered(value)}
             onClick={() => requireUser(() => rate(value))}
           >

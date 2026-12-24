@@ -56,7 +56,7 @@ const AuthForm = ({ title, onSubmit, other, children }) => {
         <Link
           to={other.to}
           state={location.state}
-          className="text-accent-soft font-medium hover:underline"
+          className="text-accent-soft font-medium hover:underline inline-block py-2"
         >
           {other.link}
         </Link>

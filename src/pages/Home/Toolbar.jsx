@@ -44,9 +44,9 @@ const Toolbar = ({
 
   return (
     <section aria-label="Search and filters" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="font-display text-3xl w-full lg:w-auto lg:mr-auto">{title}</h2>
-        <label className={field + " flex items-center gap-2 px-3 grow lg:grow-0 lg:w-64 focus-within:border-accent-soft"}>
+      <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_auto_auto] xl:flex items-center gap-2">
+        <h2 className="font-display text-3xl col-span-full xl:mr-auto">{title}</h2>
+        <label className={field + " flex items-center gap-2 px-3 max-sm:col-span-full xl:w-64 focus-within:border-accent-soft"}>
           <Search size={18} className="text-muted shrink-0" aria-hidden />
           <input
             type="search"
@@ -59,7 +59,7 @@ const Toolbar = ({
         </label>
         <select
           aria-label="Sort by"
-          className={field + " px-3 grow sm:grow-0 order-1 sm:order-none"}
+          className={field + " px-3 min-w-0 max-sm:order-1"}
           value={order.indexOf(findOrder(searchParams))}
           onChange={(e) => {
             const selected = order[e.target.value];
@@ -69,7 +69,7 @@ const Toolbar = ({
             });
           }}
         >
-          <option value={-1}>{isHistory ? "Last watched" : "Default order"}</option>
+          <option value={-1}>{isHistory ? "Last watched" : "Default"}</option>
           {order.map(({ name }, index) => (
             <option key={name} value={index}>
               {name}
@@ -86,7 +86,7 @@ const Toolbar = ({
         </button>
         <button
           aria-label={display === "list" ? "Show as grid" : "Show as list"}
-          className={field + " w-11 grid place-items-center order-1 sm:order-none"}
+          className={field + " w-11 grid place-items-center max-sm:order-1"}
           onClick={() => setDisplay(display === "list" ? "grid" : "list")}
         >
           {display === "list" ? <LayoutGrid size={18} /> : <List size={18} />}

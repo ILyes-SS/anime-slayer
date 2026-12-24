@@ -24,9 +24,10 @@ const Player = ({ src }) => {
     );
   return (
     <video
-      className="w-full aspect-video rounded-xl bg-black"
+      className="w-full aspect-video max-h-[85dvh] rounded-xl bg-black"
       src={src}
       controls
+      playsInline
       onError={() => setFailed(true)}
     ></video>
   );
@@ -72,7 +73,7 @@ const Episode = () => {
           to={animeLink(anime, "episodes")}
           className="inline-flex items-center gap-2 text-muted hover:text-ink self-start min-h-9"
         >
-          <ArrowLeft size={18} /> {anime.anime_name}
+          <ArrowLeft size={18} className="shrink-0" /> {anime.anime_name}
         </Link>
         <Player key={episodeId} src={episode.video} />
         <div className="flex flex-wrap items-center justify-between gap-3">

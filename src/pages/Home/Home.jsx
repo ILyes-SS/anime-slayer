@@ -80,7 +80,7 @@ const Home = () => {
       {hero}
       {/* keeps the page from jumping while the banner loads */}
       {isAll && !isFiltered && !hero && (isLoading || savedLoading) ? (
-        <div className="h-64 sm:h-[341px] rounded-2xl bg-surface animate-pulse" />
+        <div className="h-64 sm:h-[273px] xl:h-[341px] rounded-2xl bg-surface animate-pulse" />
       ) : null}
       {!isLoading && animes.length === 0 ? (
         isFiltered ? (

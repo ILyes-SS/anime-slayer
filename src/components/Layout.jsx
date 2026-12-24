@@ -12,7 +12,7 @@ const links = [
 ];
 
 const Logo = () => (
-  <Link to="/animes/all" className="font-display text-2xl leading-none">
+  <Link to="/animes/all" className="font-display text-2xl leading-none inline-block py-2">
     Anime{" "}
     <span className="slash bg-accent pl-1.5 pr-4 pt-1 inline-block text-white">
       Slayer
@@ -36,15 +36,15 @@ const Account = () => {
       <Link
         to="/login"
         state={onAuthPage ? location.state : { from: location }}
-        className="btn-quiet md:w-full"
+        className="btn-quiet lg:w-full"
       >
         <LogIn size={18} /> Log in
       </Link>
     );
   }
   return (
-    <div className="flex items-center gap-2 md:flex-col md:items-stretch min-w-0">
-      <p className="hidden md:block text-sm text-muted truncate" title={user.email}>
+    <div className="flex items-center gap-2 lg:flex-col lg:items-stretch min-w-0">
+      <p className="hidden lg:block text-sm text-muted truncate" title={user.email}>
         {user.email}
       </p>
       <button className="btn-quiet" onClick={handleLogout}>
@@ -58,28 +58,28 @@ const Layout = () => {
   const message = useToast((state) => state.message);
 
   return (
-    <div className="md:pl-56 pb-20 md:pb-0 min-h-dvh">
-      <header className="md:hidden flex items-center justify-between px-4 py-2">
+    <div className="lg:pl-56 pb-20 lg:pb-0 min-h-dvh">
+      <header className="lg:hidden flex items-center justify-between px-4 sm:px-8 py-2">
         <Logo />
         <Account />
       </header>
 
       <div
         className="fixed z-30 bottom-0 inset-x-0 bg-surface pb-[env(safe-area-inset-bottom)]
-          md:inset-y-0 md:right-auto md:w-56 md:p-4 md:flex md:flex-col md:gap-8"
+          lg:inset-y-0 lg:right-auto lg:w-56 lg:p-4 lg:flex lg:flex-col lg:gap-8"
       >
-        <div className="hidden md:block pt-2 px-2">
+        <div className="hidden lg:block pt-2 px-2">
           <Logo />
         </div>
-        <nav aria-label="Main" className="grid grid-cols-4 md:flex md:flex-col md:gap-1">
+        <nav aria-label="Main" className="grid grid-cols-4 lg:flex lg:flex-col lg:gap-1">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                "flex flex-col md:flex-row items-center gap-1 md:gap-3 py-2.5 md:px-3 md:rounded-lg text-xs md:text-base font-semibold transition-colors " +
+                "flex flex-col lg:flex-row items-center gap-1 lg:gap-3 py-2.5 lg:px-3 lg:rounded-lg text-xs lg:text-base font-semibold transition-colors " +
                 (isActive
-                  ? "text-accent-soft md:bg-raised md:text-ink"
+                  ? "text-accent-soft lg:bg-raised lg:text-ink"
                   : "text-muted hover:text-ink")
               }
             >
@@ -87,18 +87,18 @@ const Layout = () => {
             </NavLink>
           ))}
         </nav>
-        <div className="hidden md:block mt-auto">
+        <div className="hidden lg:block mt-auto">
           <Account />
         </div>
       </div>
 
-      <main className="mx-auto max-w-6xl px-4 md:px-8 py-4 md:py-8">
+      <main className="mx-auto max-w-6xl px-4 sm:px-8 py-4 lg:py-8">
         <Outlet />
       </main>
 
       <div
         role="status"
-        className="fixed z-40 bottom-24 md:bottom-6 inset-x-4 flex justify-center pointer-events-none"
+        className="fixed z-40 bottom-24 lg:bottom-6 inset-x-4 flex justify-center pointer-events-none"
       >
         {message ? (
           <p className="rounded-lg bg-ink text-page font-medium px-4 py-3 shadow-xl max-w-md">

@@ -42,13 +42,13 @@ const Hero = ({ anime, label, isLink, children }) => {
         <img
           src={anime.poster}
           alt=""
-          className="slash [--cut:1.5rem] sm:[--cut:2.5rem] w-32 sm:w-60 min-h-44 sm:min-h-[341px] shrink-0 object-cover"
+          className="slash [--cut:1.5rem] sm:[--cut:2.5rem] w-32 sm:w-48 xl:w-60 min-h-44 sm:min-h-[273px] xl:min-h-[341px] shrink-0 object-cover"
         />
         <div className="py-4 sm:py-8 pr-4 sm:pr-8 min-w-0 flex flex-col gap-2 sm:gap-3 justify-center">
           {label ? (
             <p className="text-accent-soft font-semibold text-sm sm:text-base">{label}</p>
           ) : null}
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[0.95] text-balance">
+          <h1 className="font-display text-2xl min-[375px]:text-3xl sm:text-4xl xl:text-6xl leading-[0.95] text-balance">
             {isLink ? (
               <Link to={animeLink(anime)} className="hover:text-accent-soft">
                 {anime.anime_name}

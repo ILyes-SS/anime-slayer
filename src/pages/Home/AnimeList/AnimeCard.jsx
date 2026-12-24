@@ -16,7 +16,7 @@ const childVariants = {
 const AnimeCard = ({ anime, display, small }) => {
   const navigate = useNavigate();
   function redirectAnime() {
-    navigate(`/animePage/${anime.anime_name}/description`);
+    navigate(`/animePage/${encodeURIComponent(anime.anime_name)}/description`);
   }
   return (
     <>

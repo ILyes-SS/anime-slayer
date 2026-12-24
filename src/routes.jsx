@@ -7,6 +7,7 @@ import AnimePage from "./pages/AnimePage/AnimePage";
 import Description from "./pages/Description/Description";
 import EpisodesList from "./pages/EpisodesList/EpisodesList";
 import Episode from "./pages/EpisodesList/Episode";
+import NotFound from "./components/NotFound";
 
 export const routes = [
   {
@@ -21,6 +22,10 @@ export const routes = [
     path: "/animePage/:animeName",
     element: <AnimePage />,
     children: [
+      {
+        index: true,
+        element: <Navigate to="description" replace />,
+      },
       {
         path: "description",
         element: <Description />,
@@ -48,5 +53,9 @@ export const routes = [
   {
     path: "/signup",
     element: <SignUp />,
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ];

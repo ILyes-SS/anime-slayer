@@ -5,6 +5,8 @@ import AnimeCard from "./AnimeCard";
 import { getUser } from "../../../utils/supabaseGetUser";
 import { Link } from "react-router-dom";
 import Loader from "../../../components/Loader";
+import NotFound from "../../../components/NotFound";
+import ErrorMessage from "../../../components/ErrorMessage";
 import { motion } from "motion/react";
 
 const cleanFilterValues = (value) => {
@@ -18,7 +20,7 @@ const parentVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.03,
     },
   },
   transition: {
@@ -27,15 +29,18 @@ const parentVariants = {
 };
 
 const AnimeList = ({ searchParams, display, searchText, animes }) => {
-  const { data: user } = useQuery({
+  const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ["user"],
     queryFn: getUser,
   });
+
+  const needsUser = animes === "favorites" || animes === "history";
 
   const { data, error, isLoading } = useQuery({
     queryKey: [
       "animes",
       animes,
+      needsUser ? user?.id : null,
       {
         order: searchParams.get("order"),
         asc: searchParams.get("asc"),
@@ -54,6 +59,7 @@ const AnimeList = ({ searchParams, display, searchText, animes }) => {
         cleanFilterValues(searchParams.get("Studio")),
         user
       ),
+    enabled: animes === "all" || (needsUser && !!user),
   });
 
   const filteredAnimes = data?.filter(
@@ -62,7 +68,9 @@ const AnimeList = ({ searchParams, display, searchText, animes }) => {
       anime.anime_name?.toLowerCase().includes(searchText.toLowerCase())
   );
 
-  if ((animes == "history" || animes == "favorites") && !user) {
+  if (animes !== "all" && !needsUser) return <NotFound />;
+
+  if (needsUser && !user && !userLoading) {
     return (
       <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
         <h1 className="text-2xl text-center ">
@@ -78,14 +86,14 @@ const AnimeList = ({ searchParams, display, searchText, animes }) => {
     );
   }
 
-  if (isLoading) {
+  if (isLoading || (needsUser && userLoading)) {
     return (
       <div className="flex text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
         <Loader />
       </div>
     );
   }
-  if (error) return <h1 className="h-8">ERROR</h1>;
+  if (error) return <ErrorMessage />;
   if (filteredAnimes?.length == 0) {
     return (
       <div className="flex text-gray-200 gap-7 justify-center items-center flex-col mt-[10dvh]">
@@ -113,7 +121,7 @@ const AnimeList = ({ searchParams, display, searchText, animes }) => {
       }
     >
       {filteredAnimes?.map((anime) => {
-        return <AnimeCard key={anime.id} display={display} anime={anime} />;
+        return <AnimeCard key={anime.anime_id} display={display} anime={anime} />;
       })}
     </motion.div>
   );

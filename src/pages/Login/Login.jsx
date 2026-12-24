@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import TextInput from "../../components/form/TextInput";
 import Button from "../../components/ui/Button";
 import { Link, useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import supabase from "../../config/SupabaseClient";
 
 const Login = () => {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [formError, setFormError] = useState(null);
@@ -23,6 +25,7 @@ const Login = () => {
       return;
     }
 
+    queryClient.setQueryData(["user"], data.user);
     navigate("/animes/all", { replace: true });
   }
   return (

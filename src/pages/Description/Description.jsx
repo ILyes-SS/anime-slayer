@@ -1,6 +1,6 @@
 import { Heart, Star } from "lucide-react";
 import React, { useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import Trailer from "./Trailer";
 import supabase from "../../config/SupabaseClient";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,10 +16,7 @@ async function addToFavorites(userId, animeId, isLiked) {
     ],
     { onConflict: ["user_id", "anime_id"] } // unique stuff you need to add a sql constraint
   );
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+  if (error) throw error;
   return data;
 }
 
@@ -29,11 +26,8 @@ async function getLiked(userId, animeId) {
     .select("liked")
     .eq("user_id", userId)
     .eq("anime_id", animeId)
-    .single();
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+    .maybeSingle();
+  if (error) throw error;
   return data;
 }
 
@@ -48,10 +42,7 @@ async function addRating(userId, animeId, rating) {
     ],
     { onConflict: ["user_id", "anime_id"] } // unique stuff you need to add a sql constraint
   );
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+  if (error) throw error;
   return data;
 }
 
@@ -61,11 +52,8 @@ async function getRating(userId, animeId) {
     .select("rating")
     .eq("user_id", userId)
     .eq("anime_id", animeId)
-    .single();
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+    .maybeSingle();
+  if (error) throw error;
   return data;
 }
 
@@ -76,10 +64,7 @@ async function getRatingNum(animeId) {
     .not("rating", "is", null)
     .eq("anime_id", animeId);
 
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+  if (error) throw error;
 
   return count;
 }
@@ -88,45 +73,45 @@ const Description = () => {
   const [anime, user] = useOutletContext();
   const queryClient = useQueryClient();
 
+  const navigate = useNavigate();
+  const likedKey = ["liked", user?.email, anime?.anime_id];
+  const ratingKey = ["rating", user?.email, anime?.anime_id];
+
   const { data: isLiked } = useQuery({
-    queryKey: ["liked", user?.email, anime?.anime_id],
+    queryKey: likedKey,
     queryFn: () => getLiked(user?.id, anime?.anime_id),
     enabled: !!anime && !!user,
-    onSuccess: (data) => setLike(data?.liked),
   });
-  const [like, setLike] = useState(isLiked?.liked);
+  const like = !!isLiked?.liked;
 
-  // Add immediate feedback for like and rating actions
+  // Show like and rating changes immediately, then sync with the database
   const likeMutation = useMutation({
     mutationFn: (like) => {
       return addToFavorites(user?.id, anime?.anime_id, like);
     },
     onMutate: () => {
-      setLike((prev) => !prev); // Immediate UI update
+      queryClient.setQueryData(likedKey, { liked: !like });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries(["liked", user?.email, anime?.anime_id]);
-    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: likedKey }),
   });
 
   const { data: ratingObj } = useQuery({
-    queryKey: ["rating", user?.email, anime?.anime_id],
+    queryKey: ratingKey,
     queryFn: () => getRating(user?.id, anime?.anime_id),
     enabled: !!anime && !!user,
-    onSuccess: (data) => setRating(data?.rating),
   });
-
-  const [rating, setRating] = useState(ratingObj?.rating);
 
   const ratingMutation = useMutation({
     mutationFn: (newRating) => {
       return addRating(user?.id, anime?.anime_id, newRating);
     },
-    onMutate: ({ newRating }) => {
-      setRating(newRating); // Immediate UI update
+    onMutate: (newRating) => {
+      queryClient.setQueryData(ratingKey, { rating: newRating });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries(["rating", user?.email, anime?.anime_id]);
+    onSettled: () => {
+      // the user's rating, the number of ratings and the average
+      queryClient.invalidateQueries({ queryKey: ["rating"] });
+      queryClient.invalidateQueries({ queryKey: ["anime"] });
     },
   });
 
@@ -173,7 +158,7 @@ const Description = () => {
             <Star size={40} fill="orange" color="orange" />
           </div>
           <p className="text-xl -mt-1 text-gray-200">
-            {anime?.rating_app?.toFixed(2)}
+            {anime?.rating_app?.toFixed(2) ?? "-"}
             <span className="text-lg text-gray-400">/10</span>
           </p>
           <p className="text-gray-400 -mt-1"> {ratingsNum ?? "0"} </p>
@@ -184,15 +169,20 @@ const Description = () => {
             <img className="w-[45px]" src="/images/MAL.png" alt="" />
           </div>
           <p className="text-xl mt-1 text-gray-200">
-            {anime?.rating_MAL}
+            {anime?.rating_MAL ?? "-"}
             <span className="text-lg text-gray-400">/10</span>
           </p>
         </div>
         <div className="flex flex-col items-center">
           <div>
             <button
+              aria-label="Rate this anime"
               className="hover:cursor-pointer"
-              onClick={user ? () => setRatingModal(true) : null}
+              onClick={() => {
+                if (!user) return navigate("/login");
+                setSelectedRating(ratingObj?.rating ?? null);
+                setRatingModal(true);
+              }}
             >
               {ratingObj?.rating ? (
                 <Star size={40} fill="orange" color="orange" />
@@ -213,7 +203,6 @@ const Description = () => {
                   className="z-50 fixed p-4 bg-[#262E39] top-[50%] max-w-[95dvw]  left-[50%] transform -translate-x-1/2 -translate-y-1/2"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    setRating(selectedRating);
                     ratingMutation.mutate(selectedRating);
                     setRatingModal(false);
                     return;
@@ -225,15 +214,21 @@ const Description = () => {
                         <Star
                           key={index}
                           onClick={() => setSelectedRating(index + 1)}
-                          color={index + 1 <= selectedRating ? "orange" : ""}
-                          fill={index + 1 <= selectedRating ? "orange" : ""}
+                          className="cursor-pointer"
+                          color={index + 1 <= selectedRating ? "orange" : "gray"}
+                          fill={
+                            index + 1 <= selectedRating
+                              ? "orange"
+                              : "transparent"
+                          }
                         />
                       );
                     })}
                   </div>
                   <button
                     type="submit"
-                    className="hover:cursor-pointer mt-2 text-blue-400"
+                    disabled={!selectedRating}
+                    className="hover:cursor-pointer mt-2 text-blue-400 disabled:opacity-40"
                   >
                     OK
                   </button>
@@ -247,21 +242,28 @@ const Description = () => {
         </div>
         <div className="flex flex-col items-center">
           <div>
-            <Heart
-              onClick={user ? () => likeMutation.mutate(like) : null}
-              className="cursor-pointer "
-              size={40}
-              fill={like ? "red" : "transparent"}
-              color={like ? "red" : "gray"}
-            />
+            <button
+              aria-label="Like"
+              aria-pressed={like}
+              className="cursor-pointer"
+              onClick={() =>
+                user ? likeMutation.mutate(like) : navigate("/login")
+              }
+            >
+              <Heart
+                size={40}
+                fill={like ? "red" : "transparent"}
+                color={like ? "red" : "gray"}
+              />
+            </button>
           </div>
           <p className="text-gray-200 ">Like</p>
         </div>
       </section>
       <section className="mx-3 rounded-xl flex flex-col gap-5 p-5 bg-[#262E39] text-gray-300 ">
         <p> {anime?.summary} </p>
-        <div className="flex gap-2">
-          {anime?.genres.map((genre) => {
+        <div className="flex flex-wrap gap-2">
+          {anime?.genres?.map((genre) => {
             return (
               <p
                 key={genre}

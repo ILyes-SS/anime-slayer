@@ -1,8 +1,9 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { Outlet, useNavigate, useOutletContext } from "react-router-dom";
 import supabase from "../../config/SupabaseClient";
 import { Eye } from "lucide-react";
+import ErrorMessage from "../../components/ErrorMessage";
 
 async function getEpisodes(animeId) {
   const { data, error } = await supabase
@@ -11,10 +12,7 @@ async function getEpisodes(animeId) {
     .eq("anime_id", animeId)
     .order("episode_num");
 
-  if (error) {
-    console.log(error.message);
-    return null;
-  }
+  if (error) throw error;
 
   return data;
 }
@@ -25,10 +23,7 @@ async function getWatchedEpisodes(userId) {
     .eq("user_id", userId)
     .eq("watched", true);
 
-  if (error) {
-    console.log(error.message);
-    return null;
-  }
+  if (error) throw error;
 
   return data;
 }
@@ -43,10 +38,7 @@ async function addToWatched(userId, episodeId) {
     ],
     { onConflict: ["user_id", "episode_id"] }
   );
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+  if (error) throw error;
   return data;
 }
 async function addToHistory(userId, animeId) {
@@ -60,10 +52,7 @@ async function addToHistory(userId, animeId) {
     ],
     { onConflict: ["user_id", "anime_id"] } // unique stuff you need to add a sql constraint
   );
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+  if (error) throw error;
   return data;
 }
 async function updateViews(animeId) {
@@ -73,50 +62,59 @@ async function updateViews(animeId) {
     .select("*", { count: "exact", head: true })
     .not("history", "is", null)
     .eq("anime_id", animeId);
+  if (error) throw error;
 
   const { data, error: animeError } = await supabase
     .from("anime")
     .update({ views: count })
     .eq("anime_id", animeId);
 
-  if (animeError) {
-    console.error("Error updating views:", animeError);
-  }
-  if (error) {
-    console.log(error.message);
-    return;
-  }
+  if (animeError) throw animeError;
   return data;
 }
 const EpisodesList = () => {
   const [anime, user] = useOutletContext();
-  const { data: episodes } = useQuery({
+  const queryClient = useQueryClient();
+  const {
+    data: episodes,
+    isLoading: episodesLoading,
+    error,
+  } = useQuery({
     queryKey: ["episodes", anime?.anime_id],
     queryFn: () => getEpisodes(anime?.anime_id),
   });
-  const { data: watchedEpisodes, isLoading } = useQuery({
-    queryKey: ["episodes", "watched", anime?.anime_id],
-    queryFn: () => getWatchedEpisodes(user?.id),
+  const { data: watchedEpisodes, isLoading: watchedLoading } = useQuery({
+    queryKey: ["watched", user?.id],
+    queryFn: () => getWatchedEpisodes(user.id),
+    enabled: !!user,
   });
   const watchMutation = useMutation({
-    mutationFn: (episodeId) => addToWatched(user?.id, episodeId),
+    mutationFn: (episodeId) => addToWatched(user.id, episodeId),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["watched"] }),
+    onError: (error) => console.error("Error saving episode:", error),
   });
   const historyMutation = useMutation({
-    mutationFn: () => addToHistory(user?.id, anime?.anime_id),
+    mutationFn: async () => {
+      await addToHistory(user.id, anime.anime_id);
+      await updateViews(anime.anime_id); // counts the history, so it runs after
+    },
+    onError: (error) => console.error("Error saving history:", error),
   });
-  const viewsMutation = useMutation({
-    mutationFn: () => updateViews(anime?.anime_id),
-  });
+
+  function markWatched(episodeId) {
+    if (user) watchMutation.mutate(episodeId); // nothing to save for visitors
+  }
 
   const navigate = useNavigate();
 
-  if (isLoading) {
+  if (episodesLoading || watchedLoading) {
     return (
       <div className="flex text-2xl text-gray-200 gap-5 justify-center items-center flex-col mt-[10dvh]">
         ...Loading
       </div>
     );
   }
+  if (error) return <ErrorMessage />;
   return (
     <main className="">
       {episodes?.map((episode) => {
@@ -124,9 +122,8 @@ const EpisodesList = () => {
           <div
             key={episode?.episode_id}
             onClick={() => {
-              watchMutation.mutate(episode?.episode_id);
-              historyMutation.mutate();
-              viewsMutation.mutate();
+              markWatched(episode.episode_id);
+              if (user) historyMutation.mutate();
               navigate(`${episode.episode_num}`);
             }}
             className="flex hover:cursor-pointer px-3 py-1 text-gray-200 items-center justify-between"
@@ -145,7 +142,7 @@ const EpisodesList = () => {
           </div>
         );
       })}
-      <Outlet context={[episodes, watchMutation]} />
+      <Outlet context={[episodes, markWatched]} />
     </main>
   );
 };

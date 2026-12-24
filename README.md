@@ -1,12 +1,11 @@
-# React + Vite
+# Anime Slayer Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Browse animes, watch episodes, and keep favorites, ratings and a watch history. Built with React, Vite, Tailwind, React Query and Supabase.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in the project URL and anon key from Supabase (Project Settings > API). Without them the app cannot start.
+3. `npm run dev`
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+When deploying, set the same two variables on the host. `vercel.json` makes page refreshes work on Vercel.

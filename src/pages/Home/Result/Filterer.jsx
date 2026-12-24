@@ -8,14 +8,20 @@ const Filterer = ({ searchParams, setSearchParams }) => {
   const [showModal, setShowModal] = useState(false);
   const [filters, setFilters] = useState([]);
 
-  const filtersObj = filters.reduce((acc, filter) => {
-    acc[filter.name] = filter.value.join(",");
-    return acc;
-  }, {});
+  function openModal() {
+    // start from the filters that are applied now
+    setFilters(
+      ["Status", "Type", "Studio"].map((name) => ({
+        name,
+        value: searchParams.get(name)?.split(",").filter(Boolean) ?? [],
+      }))
+    );
+    setShowModal(true);
+  }
 
   return (
     <>
-      <button onClick={() => setShowModal(true)}>
+      <button aria-label="Filter" onClick={openModal}>
         <Filter className="hover:cursor-pointer" size={18} color="#6B7280" />
       </button>
       <AnimatePresence>
@@ -37,9 +43,14 @@ const Filterer = ({ searchParams, setSearchParams }) => {
             top-[50%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 z-50"
               onSubmit={(e) => {
                 e.preventDefault();
-                setSearchParams({
-                  ...Object.fromEntries(searchParams.entries()), // Preserve existing searchParams
-                  ...filtersObj,
+                setSearchParams((prevParams) => {
+                  const newParams = new URLSearchParams(prevParams);
+                  filters.forEach(({ name, value }) =>
+                    value.length > 0
+                      ? newParams.set(name, value.join(","))
+                      : newParams.delete(name)
+                  );
+                  return newParams;
                 });
                 setShowModal(false);
                 return;

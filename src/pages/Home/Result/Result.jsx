@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Orderer from "./Orderer";
 import { LayoutGrid, List } from "lucide-react";
 import Filterer from "./Filterer";
-import { order } from "../../../data/constants";
+import { findOrder } from "../../../data/constants";
 
 const Result = ({
   searchParams,
@@ -12,24 +12,8 @@ const Result = ({
   searchText,
   setSearchText,
 }) => {
-  const [selectedOrder, setSelectedOrder] = useState(null);
+  const selectedOrder = findOrder(searchParams);
 
-  // const selectedOrder = order.find(
-  //   (ord) =>
-  //     (ord.col === searchParams.get("order") &&
-  //       ord.asc === Boolean(searchParams.get("asc"))) ||
-  //     null
-  // );
-  useEffect(() => {
-    const currentOrder = order.find(
-      (o) =>
-        o.col === searchParams.get("order") &&
-        o.asc === (searchParams.get("asc") === "true")
-    );
-    setSelectedOrder(currentOrder);
-  }, [searchParams]);
-
-  // const orderName = selectedOrder ? selectedOrder?.name : null;
   return (
     <section className="  text-gray-100">
       <div className="bg-[#262e39] flex items-center gap-2 md:gap-3 md:px-4  xl:gap-4 xl:px-5 py-2 px-3">
@@ -64,6 +48,7 @@ const Result = ({
 
         {display == "cols" ? (
           <button
+            aria-label="Show as list"
             className="hover:cursor-pointer"
             onClick={() => setDisplay("rows")}
           >
@@ -71,6 +56,7 @@ const Result = ({
           </button>
         ) : (
           <button
+            aria-label="Show as grid"
             className="hover:cursor-pointer"
             onClick={() => setDisplay("cols")}
           >

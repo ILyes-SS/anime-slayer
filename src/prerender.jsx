@@ -76,16 +76,26 @@ try {
   write("index.html", "/animes/all", snapshot);
   write("animes/all.html", "/animes/all", snapshot);
   write("recommand.html", "/recommand", snapshot);
+
+  // Netlify redirects to lowercase when a file has the same path as the address,
+  // which would change the name of the anime. So these pages get neutral file
+  // names, and _redirects connects them to their addresses.
+  const redirects = [];
   for (const anime of animes) {
-    if (/[/\\?#%:*"<>|]/.test(anime.anime_name)) continue; // not safe in a file name
+    if (/[/\\?#%:*]/.test(anime.anime_name)) continue; // special in _redirects
     const pages = ["description", "episodes"].concat(
       episodes
         .filter((episode) => episode.anime_id === anime.anime_id)
         .map((episode) => `episodes/${episode.episode_num}`)
     );
-    for (const page of pages)
-      write(`animePage/${anime.anime_name}/${page}.html`, animeLink(anime, page), snapshot);
+    for (const page of pages) {
+      const file = `pages/${anime.anime_id}-${page.replace("/", "-")}.html`;
+      write(file, animeLink(anime, page), snapshot);
+      redirects.push(`${animeLink(anime, page)} /${file} 200\n`);
+    }
   }
+  const rules = fs.readFileSync(`${dist}/_redirects`, "utf8");
+  fs.writeFileSync(`${dist}/_redirects`, redirects.join("") + rules);
   console.log("Prerendered the pages");
 } catch (error) {
   // The site still works without them, only slower

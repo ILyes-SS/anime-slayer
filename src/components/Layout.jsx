@@ -1,6 +1,6 @@
 import { Globe, Heart, History, Lightbulb, LogIn, LogOut } from "lucide-react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
-import supabase from "../config/SupabaseClient";
+import { getAuth } from "../config/SupabaseClient";
 import { useUser } from "../utils/queries";
 import { showToast, useToast } from "../utils/toast";
 
@@ -25,7 +25,7 @@ const Account = () => {
   const location = useLocation();
 
   async function handleLogout() {
-    const { error } = await supabase.auth.signOut();
+    const { error } = await (await getAuth()).signOut();
     if (error) showToast("We couldn't log you out. Try again.");
   }
 
@@ -36,7 +36,7 @@ const Account = () => {
       <Link
         to="/login"
         state={onAuthPage ? location.state : { from: location }}
-        className="btn-quiet lg:w-full"
+        className="btn-quiet lg:w-full visitor-only"
       >
         <LogIn size={18} /> Log in
       </Link>

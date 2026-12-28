@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Message from "../../components/Message";
-import supabase from "../../config/SupabaseClient";
+import { getAuth } from "../../config/SupabaseClient";
 import AuthForm, { TextInput } from "./AuthForm";
 
 const SignUp = () => {
@@ -12,7 +12,7 @@ const SignUp = () => {
   async function signUp({ email, password, confirm }) {
     if (password !== confirm) return "The two passwords don't match.";
 
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await (await getAuth()).signUp({ email, password });
     if (error) return error.message;
     if (!data.session) return void setSentTo(email); // must confirm the email first
     navigate(state?.from ?? "/animes/all", { replace: true });

@@ -1,5 +1,6 @@
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { getAuth } from "../../config/SupabaseClient";
 
 export const TextInput = ({ label, ...props }) => {
   const id = useId();
@@ -23,6 +24,7 @@ const AuthForm = ({ title, onSubmit, other, children }) => {
   const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);
   const location = useLocation();
+  useEffect(() => void getAuth().catch(() => {}), []); // ready before they submit
 
   async function submitHandler(e) {
     e.preventDefault();

@@ -48,9 +48,9 @@ const Home = () => {
   const animes = listAnimes(animesQuery.data ?? [], saved, list, searchParams);
   const isFiltered = searchParams.size > 0;
 
-  let hero = null;
+  let hero, last;
   if (isAll && !isFiltered && !isLoading && !savedLoading && animes.length > 0) {
-    const [last] = listAnimes(animesQuery.data, saved, "history", searchParams);
+    [last] = listAnimes(animesQuery.data, saved, "history", searchParams);
     const popular = animes.reduce((a, b) => (b.views > a.views ? b : a));
     hero = (
       <Hero
@@ -77,7 +77,7 @@ const Home = () => {
         display={display}
         setDisplay={changeDisplay}
       />
-      {hero}
+      {hero ? <div className={last ? "" : "visitor-only"}>{hero}</div> : null}
       {/* keeps the page from jumping while the banner loads */}
       {isAll && !isFiltered && !hero && (isLoading || savedLoading) ? (
         <div className="h-64 sm:h-[273px] xl:h-[341px] rounded-2xl bg-surface animate-pulse" />

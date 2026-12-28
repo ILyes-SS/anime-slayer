@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import supabase from "../config/SupabaseClient";
+import supabase, { getAuth } from "../config/SupabaseClient";
 import { showToast } from "./toast";
 
 async function run(query) {
@@ -12,10 +12,10 @@ export function useUser() {
   return useQuery({
     queryKey: ["user"],
     queryFn: async () => {
-      const { data } = await supabase.auth.getSession();
+      const { data } = await (await getAuth()).getSession();
       return data.session?.user ?? null;
     },
-    staleTime: Infinity, // main.jsx keeps it up to date
+    staleTime: Infinity, // getAuth keeps it up to date
   });
 }
 
@@ -58,17 +58,17 @@ export function useRatingCount(animeId) {
   });
 }
 
+export const recommandsQuery = () =>
+  supabase.from("recommand").select(`
+    explanation,
+    loved:anime!recommand_loved_id_fkey(anime_name, poster),
+    will_love:anime!recommand_will_love_id_fkey(anime_name, poster)
+  `);
+
 export function useRecommands() {
   return useQuery({
     queryKey: ["recommands"],
-    queryFn: () =>
-      run(
-        supabase.from("recommand").select(`
-          explanation,
-          loved:anime!recommand_loved_id_fkey(anime_name, poster),
-          will_love:anime!recommand_will_love_id_fkey(anime_name, poster)
-        `)
-      ),
+    queryFn: () => run(recommandsQuery()),
   });
 }
 

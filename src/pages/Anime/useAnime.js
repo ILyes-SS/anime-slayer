@@ -4,10 +4,12 @@ import { useAnimes } from "../../utils/queries";
 /** The anime named in the URL */
 export function useAnime() {
   const { animeName } = useParams();
-  const { data, isLoading, isLoadingError } = useAnimes();
+  const { data, isLoading, isFetching, isLoadingError } = useAnimes();
+  const anime = data?.find((anime) => anime.anime_name === animeName);
   return {
-    anime: data?.find((anime) => anime.anime_name === animeName),
-    isLoading,
+    anime,
+    // an anime added since the build is not in the first data
+    isLoading: isLoading || (!anime && isFetching),
     error: isLoadingError,
   };
 }

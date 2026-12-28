@@ -68,3 +68,8 @@
     animation: pop 0.25s ease-out;
   }
 }
+
+/* The ready-made pages are for visitors; see src/prerender.jsx */
+.has-session .visitor-only {
+  visibility: hidden;
+}

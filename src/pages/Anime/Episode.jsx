@@ -28,6 +28,10 @@ const Player = ({ src }) => {
       src={src}
       controls
       playsInline
+      // it may have failed before React was ready
+      ref={(video) => {
+        if (video?.error) setFailed(true);
+      }}
       onError={() => setFailed(true)}
     ></video>
   );
@@ -56,7 +60,7 @@ const Episode = () => {
   }, [userId, episodeId, animeId, saveWatched, saveAnime]);
 
   if (error || episodesQuery.isLoadingError) return <ErrorMessage />;
-  if (isLoading || episodesQuery.isLoading)
+  if (isLoading || episodesQuery.isLoading || (!episode && episodesQuery.isFetching))
     return <div className="aspect-video rounded-xl bg-surface animate-pulse" />;
   if (!anime) return <NotFound what="Anime" />;
   if (!episode) return <NotFound what="Episode" />;

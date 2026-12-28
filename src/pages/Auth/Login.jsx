@@ -1,6 +1,6 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import supabase from "../../config/SupabaseClient";
+import { getAuth } from "../../config/SupabaseClient";
 import AuthForm, { TextInput } from "./AuthForm";
 
 const Login = () => {
@@ -8,7 +8,7 @@ const Login = () => {
   const { state } = useLocation();
 
   async function logIn({ email, password }) {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await (await getAuth()).signInWithPassword({ email, password });
     if (error) return error.message;
     navigate(state?.from ?? "/animes/all", { replace: true });
   }
